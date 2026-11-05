@@ -1,6 +1,6 @@
 # Stage 1 findings
 
-What the schema and layout got wrong in use, to feed back into SPEC.md sections 4 and 5 before stage 2 (SPEC.md section 13, stage 1 exit). Add an entry for each problem seen during the week of real use: what happened, where, and what would fix it.
+What the schema and layout got wrong in use, to feed back into SPEC.md sections 4 and 5 before stage 2 (SPEC.md section 13, stage 1 exit). Add an entry for each problem seen during the week of real use: what happened, where, and what would fix it. Include every question about what happened with a task (who said what to whom, when, what changed) that the records could not answer: those entries test [decision 013](decisions/013-task-history-and-messages.md).
 
 ## From the setup smoke test, 2026-10-26
 
