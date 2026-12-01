@@ -564,7 +564,7 @@ Two optional modules come from the Task OS marketplace:
 - **`task-os-decide`**: settles a workstream's open choices with you in short rounds of numbered questions, each with a recommended answer, and records every answer as a decision before the next round. Useful when a workstream starts. Needs the core plugin.
 - **`task-os-instructions`**: how to write what agents read in your project, such as the `AGENTS.md` block, skill files and the defaults in `work/ways-of-working.md`, so both agents act on it the same way every time.
 
-Install them like the core: `/plugin install task-os-decide@task-os` in Claude Code, `codex plugin add task-os-decide@task-os` in Codex.
+Install them like the core: `/plugin install task-os-decide@task-os` in Claude Code, `codex plugin add task-os-decide@task-os` in Codex. Until version 0.7.0 they were called `task-os-grill` and `task-os-writing`; if you have either, [switch to the new names](#if-you-installed-task-os-before-070).
 
 Three companion plugins are projects of their own, each with its own marketplace. Setup recommends them and gives you their install commands:
 
@@ -599,6 +599,50 @@ Known limits in stage 1, beyond those under [How it gets there](#how-it-gets-the
 | Remove | `claude plugin uninstall task-os@task-os` | `codex plugin remove task-os@task-os` |
 
 Removing the plugin leaves your folders and records as they are. open-cu, Pele Board and Agent Copywriting update and uninstall through their own marketplaces, as their READMEs show.
+
+### If you installed Task OS before 0.7.0
+
+Version 0.7.0 gave the two optional modules new names and new skills of Task OS's own: `task-os-grill` became `task-os-decide`, and `task-os-writing` became `task-os-instructions`. Your records, the block in your `AGENTS.md` and the five core skills work as before.
+
+A module under its old name stops loading once you update. Claude Code then lists it as "failed to load" with "not found in marketplace task-os". Remove the old names, update, and install the new ones. The commands work in this order, and also when you have already updated.
+
+In Claude Code, run in a terminal:
+
+```bash
+claude plugin uninstall task-os-grill@task-os
+claude plugin uninstall task-os-writing@task-os
+claude plugin marketplace update task-os
+claude plugin update task-os@task-os
+claude plugin install task-os-decide@task-os
+claude plugin install task-os-instructions@task-os
+```
+
+Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.7.0 and the new modules at 0.2.0.
+
+In Codex, run:
+
+```bash
+codex plugin remove task-os-grill@task-os
+codex plugin remove task-os-writing@task-os
+codex plugin marketplace upgrade task-os
+codex plugin add task-os@task-os
+codex plugin add task-os-decide@task-os
+codex plugin add task-os-instructions@task-os
+```
+
+Then start a new Codex session. `codex plugin list` should show `task-os` at 0.7.0 and the new modules at 0.2.0.
+
+Leave out the lines for a module you never had or no longer want.
+
+Each project you set up needs one small edit, and one more if you add Agent Copywriting. Ask your agent to make them, or edit the files yourself:
+
+- In `.taskos/workspace.yaml`, under `modules`, rename `grill` to `decide` and `writing` to `instructions`, and add `agent-copywriting: false`.
+- With [Agent Copywriting](#recommended-agent-copywriting-for-what-goes-out-to-people) installed, set `agent-copywriting: true` there, and add these two lines under "Defaults" in `work/ways-of-working.md`, so your agent writes its drafts with it:
+
+  ```markdown
+  - Write each draft of your own with the `copywriting` skill from Agent Copywriting when it is available, before `verify`. Give it the reader from their person record and the communication document for the channel; record ids, task numbers, basis tags and working names are context that reader lacks.
+  - When that skill starts a cold reader, tell it to skip the Task OS `brief` and to read nothing in `work/`, so it has only the page.
+  ```
 
 ## Credits
 
