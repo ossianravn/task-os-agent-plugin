@@ -1,3 +1,3 @@
 interface:
-  display_name: "Task OS writing"
+  display_name: "Task OS instructions"
   short_description: "Write instructions agents follow the same way every run"

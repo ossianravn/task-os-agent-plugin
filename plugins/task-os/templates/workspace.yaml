@@ -10,5 +10,5 @@ mappings:                     # existing files and folders; no existing file is 
   source_roots: []            # raw material: exports, saved mail, tickets; folders or single files, read as sources
   deliverable_roots: []       # what was made for others; searched, and new deliverables go in the first one
   source_exclude: []          # never read
-modules: { grill: false, writing: false, jev-9000: false, open-cu: false, pele-board: false }
+modules: { decide: false, instructions: false, jev-9000: false, open-cu: false, pele-board: false, agent-copywriting: false }
 integrations: []              # systems reached directly through a host connection: { system, resource }

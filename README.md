@@ -21,7 +21,7 @@
 
 Task OS turns Claude Code or Codex into an assistant for one project: your part of a team's work inside a company, a client assignment, or a job that comes back every quarter. You give it tasks in plain words. It does the legwork, drafts what goes out for you to send, and keeps the books on its own: what's open, who's waiting on whom, what was decided, and what every number rests on.
 
-Everything lives as plain files in the folder you already work from, so the assistant you open tomorrow, in either agent, knows what today's did. Two companion plugins take it further: [open-cu](https://github.com/ossianravn/open-computer-use) lets it work in any app or site on your screen, and [Pele Board](https://github.com/ossianravn/pele-agent-plugin) keeps your tasks on a live board in your browser.
+Everything lives as plain files in the folder you already work from, so the assistant you open tomorrow, in either agent, knows what today's did. Three companion plugins take it further: [open-cu](https://github.com/ossianravn/open-computer-use) lets it work in any app or site on your screen, [Pele Board](https://github.com/ossianravn/pele-agent-plugin) keeps your tasks on a live board in your browser, and [Agent Copywriting](https://github.com/ossianravn/agent-copywriting) writes what goes out for the person who will read it.
 
 ## A day with Task OS
 
@@ -51,7 +51,7 @@ You run setup once, in the folder you work from. It reads what is already there,
 
 1. **It reads the folder.** Setup first sizes the folder up without opening a file, and proposes leaving out bulk data, such as large analysis folders, compressed logs and downloads, before it reads anything. Then it recognises what it can: a running project log with dated entries, notes on how you write to whom, lists of people or systems, folders of saved mail, exports and tickets, and folders of what you delivered. It reads text files (`.md`, `.txt`, `.log`, `.csv`, `.tsv`, `.html`, saved `.eml` mail), takes a spreadsheet export as its header, row count and period, and lists everything else with the reason it was set aside. It reads the notes Claude Code keeps about the folder in its own memory, and it spots contradictions, such as an export named "Q3" whose rows cover July and August.
 2. **It shows you what it found.** You see what it takes each file to be, cited to the file and line: which files it will read as sources (the raw material, such as exports and mail), which folders hold your deliverables (searched, but never taken as proof of what they say), and where each memory note would move in `work/`. You confirm, and you can leave out anything you like, such as an HR folder.
-3. **It asks you what only you know,** one question at a time. Facts it can find in the folder it looks up itself; you answer the decisions. A short job takes four questions. Setup then recommends the two companion plugins, with the install commands from their own READMEs: open-cu on Windows and macOS, so every system without a connector can be worked on screen, and Pele Board on any system, for the live board.
+3. **It asks you what only you know,** one question at a time, or a few at a time with the `task-os-decide` module. Facts it can find in the folder it looks up itself; you answer the decisions. A short job takes four questions. Setup then recommends the three companion plugins, with the install commands from their own READMEs: open-cu on Windows and macOS, so every system without a connector can be worked on screen; Pele Board on any system, for the live board; and Agent Copywriting on any system, for what goes out to people.
 
    <details>
    <summary>The questions, in order</summary>
@@ -208,7 +208,7 @@ Everything lives in your folder, which is why switching agents works:
   <img src="assets/tools.svg" alt="Your agent reads and writes work/ and reads your own files. It reaches mail, Trello, Azure DevOps and analytics through connectors you add, and any other app or site on your screen through open-cu on Windows or macOS. Systems run by others reach you as exports in your files. Changes outside your folder wait for your OK." width="100%">
 </p>
 
-The work itself is done by Claude Code or Codex, with their own model. Task OS gives them the people, rules and history to work with. Anything addressed to someone else follows `work/ways-of-working.md`: the reader's language and format, the source of every number named, and a draft for you to send.
+The work itself is done by Claude Code or Codex, with their own model. Task OS gives them the people, rules and history to work with. Anything addressed to someone else follows `work/ways-of-working.md`: the reader's language and format, the source of every number named, and a draft for you to send. With [Agent Copywriting](https://github.com/ossianravn/agent-copywriting) installed, your agent writes each draft from what its reader already knows, in plain words, and has a second agent read it cold, with nothing but the page, before it reaches you.
 
 Your agent reaches the systems behind the work in three ways, and setup records which one each system uses in each agent, with the account or browser profile it signs in as:
 
@@ -352,6 +352,7 @@ Task OS keeps what worked and gives it structure: a record for each claim, task 
 - Node.js 22.18 or later on your `PATH`. The skills run a small bundled script to mint record ids.
 - For working in apps and sites on screen: Windows 10/11 or macOS 14+, with [open-cu](#recommended-open-cu-for-apps-and-sites-on-screen).
 - For the live board: [Pele Board](#recommended-pele-board-for-a-live-board), on any system.
+- For drafts written for their reader: [Agent Copywriting](#recommended-agent-copywriting-for-what-goes-out-to-people), on any system.
 - That is all. Task OS runs on the files in your folder.
 
 ### Claude Code
@@ -446,6 +447,32 @@ codex plugin add pele-board@pele-board
 
 Restart Claude Code, or start a new Codex session. The board opens in your browser the first time your agent draws on it.
 
+### Recommended: Agent Copywriting, for what goes out to people
+
+[Agent Copywriting](https://github.com/ossianravn/agent-copywriting) has your agent write mails, summaries and announcements for the person who will read them, in any language, and has a second agent read each longer draft with nothing but the page before you see it. It runs on any system, and installs from its own marketplace.
+
+In Claude Code, submit one after the other:
+
+```text
+/plugin marketplace add ossianravn/agent-copywriting
+```
+
+```text
+/plugin install agent-copywriting@agent-copywriting
+```
+
+In Codex, run:
+
+```bash
+codex plugin marketplace add ossianravn/agent-copywriting
+```
+
+```bash
+codex plugin add agent-copywriting@agent-copywriting
+```
+
+Start a new session afterwards. Your agent then writes each draft with it before `verify` checks the figures.
+
 ### Run setup
 
 Open your agent in the folder you work from for one project: notes, saved mails and exports, or an existing repository.
@@ -534,15 +561,16 @@ Uninstall the plugin; your folder keeps every record as readable markdown. The b
 
 Two optional modules come from the Task OS marketplace:
 
-- **`task-os-grill`**: an interview that settles open decisions in rounds and records each one as it's settled. Useful when a workstream kicks off. Needs the core plugin.
-- **`task-os-writing`**: rules for writing the text agents read, such as the `AGENTS.md` block and skill files.
+- **`task-os-decide`**: settles a workstream's open choices with you in short rounds of numbered questions, each with a recommended answer, and records every answer as a decision before the next round. Useful when a workstream starts. Needs the core plugin.
+- **`task-os-instructions`**: how to write what agents read in your project, such as the `AGENTS.md` block, skill files and the defaults in `work/ways-of-working.md`, so both agents act on it the same way every time.
 
-Install them like the core: `/plugin install task-os-grill@task-os` in Claude Code, `codex plugin add task-os-grill@task-os` in Codex.
+Install them like the core: `/plugin install task-os-decide@task-os` in Claude Code, `codex plugin add task-os-decide@task-os` in Codex.
 
-Two companion plugins are projects of their own, each with its own marketplace. Setup recommends both and gives you their install commands:
+Three companion plugins are projects of their own, each with its own marketplace. Setup recommends them and gives you their install commands:
 
 - **[open-cu](https://github.com/ossianravn/open-computer-use)**: your agent works in any app or site on your screen, on Windows and macOS. [Install](#recommended-open-cu-for-apps-and-sites-on-screen)
 - **[Pele Board](https://github.com/ossianravn/pele-agent-plugin)**: your tasks and where you stopped on a live board in your browser, on any system. [Install](#recommended-pele-board-for-a-live-board)
+- **[Agent Copywriting](https://github.com/ossianravn/agent-copywriting)**: drafts written for the person who will read them, with a cold read by a second agent, on any system. [Install](#recommended-agent-copywriting-for-what-goes-out-to-people)
 
 Task OS works without them, and uses each one as soon as it's installed.
 
@@ -553,7 +581,7 @@ Task OS is built in stages, each tested against the [fixtures](fixtures/) before
 | Stage | Adds | State |
 | --- | --- | --- |
 | 0 | Two test projects, with the results a correct run must produce | Done |
-| 1 | The skills above, with open-cu for apps and sites on screen and Pele Board for a live board; the assistant writes records as markdown | **Now**: a week of real use |
+| 1 | The skills above, with open-cu for apps and sites on screen, Pele Board for a live board and Agent Copywriting for drafts; the assistant writes records as markdown | **Now**: a week of real use |
 | 2 | The `taskos` command line, search across records and your files, automatic brief and handoff, `recall` and `task`, and `verify` on the search index | Next |
 | 3 | Corrections that replace earlier records, `tidy`, `doctor`, an MCP server, optional Jev judgments | Planned |
 | 4 | Handing a workstream over to a colleague | Planned |
@@ -570,11 +598,11 @@ Known limits in stage 1, beyond those under [How it gets there](#how-it-gets-the
 | Update | `claude plugin marketplace update task-os`, then `claude plugin update task-os@task-os` | `codex plugin marketplace upgrade task-os` |
 | Remove | `claude plugin uninstall task-os@task-os` | `codex plugin remove task-os@task-os` |
 
-Removing the plugin leaves your folders and records as they are. open-cu and Pele Board update and uninstall through their own marketplaces, as their READMEs show.
+Removing the plugin leaves your folders and records as they are. open-cu, Pele Board and Agent Copywriting update and uninstall through their own marketplaces, as their READMEs show.
 
 ## Credits
 
-`task-os-grill` and `task-os-writing` adapt skills from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock, used under the MIT License. See their `NOTICE.md` files. The header illustration was generated with GPT Image; the diagrams are hand-drawn SVG in [assets/](assets/), and the board screenshots come from Pele Board, rendered by [pele](https://pele.run).
+The header illustration was generated with GPT Image; the diagrams are hand-drawn SVG in [assets/](assets/), and the board screenshots come from Pele Board, rendered by [pele](https://pele.run).
 
 ## Development
 

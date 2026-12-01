@@ -1,0 +1,9 @@
+{
+  "name": "task-os-decide",
+  "displayName": "Task OS Decide",
+  "version": "0.2.0",
+  "description": "Task OS rounds of questions that settle open choices and record each one as a decision",
+  "author": { "name": "ossianravn" },
+  "repository": "https://github.com/ossianravn/task-os-agent-plugin",
+  "dependencies": ["task-os"]
+}

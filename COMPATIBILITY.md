@@ -38,7 +38,20 @@ Not exercised for 0.6.0: `setup` on a real or fixture folder, the `handoff` over
 
 The first GitHub attempt failed in both hosts with Git's "Filename too long", because the isolated test folders sat under a 130-character temporary path and the clone's deepest file reached 270 characters. With `core.longpaths` set for the test processes only, both installs passed. Under a normal `C:\Users\<name>\.claude` or `.codex`, the deepest file is about 165 characters, well under Windows' 260-character limit.
 
-Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Codex desktop app, WSL and macOS. open-cu and Pele Board install from their own marketplaces, with the commands their READMEs document; their own compatibility records cover those installs, and this repo has not repeated them.
+### Core 0.7.0 and modules 0.2.0, 2026-12-01
+
+The modules `task-os-grill` and `task-os-writing` were replaced by Task OS's own `task-os-decide` and `task-os-instructions`, and Agent Copywriting became a third companion ([decision 014](docs/decisions/014-own-modules-and-agent-copywriting.md)). Checked against the local working tree. The rows above name the old modules because they record what was tested then.
+
+| Host | Version | Source | Check | Outcome |
+| --- | --- | --- | --- | --- |
+| Claude Code | 2.1.325 | local checkout | `claude plugin validate` on the marketplace and the three plugins | passed |
+| Claude Code | 2.1.325 | local checkout, isolated `CLAUDE_CONFIG_DIR` | `marketplace add`, `install` of all three plugins, `plugin details` | installed and enabled as 0.7.0, 0.2.0 and 0.2.0. Each module adds about 50 tokens to every session |
+| Codex CLI | 0.163.0 | local checkout, isolated `CODEX_HOME` | `marketplace add`, `plugin add` of all three plugins, `codex debug prompt-input` | installed; the model sees `task-os-decide:decide` (193 characters) and `task-os-instructions:instructions` (171) with their full descriptions, beside the four core skills |
+| Claude Code | 2.1.325 | subagents given only one SKILL.md and a scenario from `fixtures/project-b` | a cold run of `decide` and of `instructions`: list the steps you would take and where you had to guess | 17 guesses in `decide` and 12 in `instructions`; both skills were revised for them. A second run of the revised `decide` wrote a first round that matched the intent and found 12 smaller gaps, fixed without a third run |
+
+Not exercised for 0.7.0: either module in a live hub, `setup` recommending Agent Copywriting, and a draft written with its `copywriting` skill and then checked by `verify`.
+
+Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Codex desktop app, WSL and macOS. open-cu, Pele Board and Agent Copywriting install from their own marketplaces, with the commands their READMEs document; their own compatibility records cover those installs, and this repo has not repeated them.
 
 ## Host behaviour observed
 

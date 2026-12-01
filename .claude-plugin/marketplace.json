@@ -9,14 +9,14 @@
       "description": "Core: adopt a folder as a project hub, brief, capture and hand off."
     },
     {
-      "name": "task-os-grill",
-      "source": "./plugins/task-os-grill",
-      "description": "Interview that settles decisions a round at a time and records each one."
+      "name": "task-os-decide",
+      "source": "./plugins/task-os-decide",
+      "description": "Rounds of questions that settle open choices and record each one as a decision."
     },
     {
-      "name": "task-os-writing",
-      "source": "./plugins/task-os-writing",
-      "description": "Rules for the text agents read in a Task OS hub."
+      "name": "task-os-instructions",
+      "source": "./plugins/task-os-instructions",
+      "description": "How to write the instructions agents follow in a Task OS hub."
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "name": "task-os-instructions",
+  "displayName": "Task OS Instructions",
+  "version": "0.2.0",
+  "description": "How to write the instructions agents follow in a Task OS hub",
+  "author": { "name": "ossianravn" },
+  "repository": "https://github.com/ossianravn/task-os-agent-plugin"
+}

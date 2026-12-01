@@ -7,6 +7,8 @@
 - Check before it goes out: run the Task OS `verify` skill on every draft. A draft is not ready while a statement phrased as fact rests on a source that cannot settle it.
 - Keep the person's own text: when checking or editing their draft, keep its structure, order and wording. Suggest line edits, and offer additions separately.
 - Write for the reader: start from what they already know and what they do not (`knows` and `does_not_know` in their person record).
+- Write each draft of your own with the `copywriting` skill from Agent Copywriting when it is available, before `verify`. Give it the reader from their person record and the communication document for the channel; record ids, task numbers, basis tags and working names are context that reader lacks.
+- When that skill starts a cold reader, tell it to skip the Task OS `brief` and to read nothing in `work/`, so it has only the page.
 - Name the source of every number in text someone else will read, and what that source cannot show when it limits the number.
 - Ask first: any change outside this folder, such as moving a card, editing a ticket, booking a meeting or submitting a form in an app, waits for the person's OK. An OK covers the change it was given for; ask again for the next one.
 - Never send: <what setup recorded, such as user-level data or screenshots that show customer data>.

@@ -9,14 +9,14 @@
       "category": "Productivity"
     },
     {
-      "name": "task-os-grill",
-      "source": { "source": "local", "path": "./plugins/task-os-grill" },
+      "name": "task-os-decide",
+      "source": { "source": "local", "path": "./plugins/task-os-decide" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     },
     {
-      "name": "task-os-writing",
-      "source": { "source": "local", "path": "./plugins/task-os-writing" },
+      "name": "task-os-instructions",
+      "source": { "source": "local", "path": "./plugins/task-os-instructions" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task OS decide"
+  short_description: "Settle open choices in rounds and record them"
+  default_prompt: "Help me settle the open choices in this workstream."
