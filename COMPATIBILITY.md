@@ -49,6 +49,13 @@ The modules `task-os-grill` and `task-os-writing` were replaced by Task OS's own
 | Codex CLI | 0.163.0 | local checkout, isolated `CODEX_HOME` | `marketplace add`, `plugin add` of all three plugins, `codex debug prompt-input` | installed; the model sees `task-os-decide:decide` (193 characters) and `task-os-instructions:instructions` (171) with their full descriptions, beside the four core skills |
 | Claude Code | 2.1.325 | subagents given only one SKILL.md and a scenario from `fixtures/project-b` | a cold run of `decide` and of `instructions`: list the steps you would take and where you had to guess | 17 guesses in `decide` and 12 in `instructions`; both skills were revised for them. A second run of the revised `decide` wrote a first round that matched the intent and found 12 smaller gaps, fixed without a third run |
 
+Upgrade from 0.6.0, after pushing `b17787d`: core 0.6.0 with `task-os-grill` and `task-os-writing`, installed from GitHub at `93e461c` into isolated homes, then moved over with the commands in the README's "If you installed Task OS before 0.7.0".
+
+| Host | Version | Source | Check | Outcome |
+| --- | --- | --- | --- | --- |
+| Claude Code | 2.1.325 | GitHub, isolated `CLAUDE_CONFIG_DIR` | `plugin uninstall` of the old modules, `marketplace update`, `plugin update task-os@task-os`, `plugin install` of the new modules | core 0.6.0 → 0.7.0, both new modules 0.2.0 and enabled. A separate run against a local marketplace showed that updating first leaves the old modules "failed to load … not found in marketplace task-os", and that they still uninstall afterwards |
+| Codex CLI | 0.163.0 | GitHub, isolated `CODEX_HOME` | `plugin remove` of the old modules, `marketplace upgrade`, `plugin add` of the new modules, `codex debug prompt-input` | `marketplace upgrade` moved the installed core to 0.7.0 by itself; the model sees the four core skills and both new modules, and neither old one. `plugin remove` also works after the old modules have left the marketplace |
+
 Not exercised for 0.7.0: either module in a live hub, `setup` recommending Agent Copywriting, and a draft written with its `copywriting` skill and then checked by `verify`.
 
 Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Codex desktop app, WSL and macOS. open-cu, Pele Board and Agent Copywriting install from their own marketplaces, with the commands their READMEs document; their own compatibility records cover those installs, and this repo has not repeated them.

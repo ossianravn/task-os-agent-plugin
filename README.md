@@ -625,12 +625,11 @@ In Codex, run:
 codex plugin remove task-os-grill@task-os
 codex plugin remove task-os-writing@task-os
 codex plugin marketplace upgrade task-os
-codex plugin add task-os@task-os
 codex plugin add task-os-decide@task-os
 codex plugin add task-os-instructions@task-os
 ```
 
-Then start a new Codex session. `codex plugin list` should show `task-os` at 0.7.0 and the new modules at 0.2.0.
+Then start a new Codex session. `codex plugin list` should show `task-os` at 0.7.0 and the new modules at 0.2.0; the upgrade updates the core by itself.
 
 Leave out the lines for a module you never had or no longer want.
 
