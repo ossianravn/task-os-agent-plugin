@@ -15,7 +15,7 @@ Give the user, and yourself, the state of the project from its local records, in
    - **Access**: one line naming the systems reached from the host you run in through a connector, those worked on screen, and those reached through someone else, from `access` and `routes` in `work/systems/*.md`. Then one line for each of this host's routes whose `state` is `broken`, with its `checked_at` and note.
    - **Workstreams** that are not done, at most 5, one line each: title, state, and the next action from its newest handoff with that handoff's date, or the workstream's own `next_action` when it has no handoff.
    - **Tasks** that are `active` or `waiting`, at most 10, one line each: `T-<n>`, title, status, next action, and for an external ref its last observed status and date.
-   - **Last handoff**: the newest of those handoffs, in full. When the user then names another workstream to work on, show that workstream's handoff in full.
+   - **Last handoff**: the newest of those handoffs, in full: every handoff field, without the common frontmatter. After each id under its `decisions` and `lessons`, write that record's title, so the handoff reads without opening them. When the user then names another workstream to work on, show that workstream's handoff in the same way.
    - **Open claims**: the count of `candidate` and `disputed` records that are not superseded, and the three newest with id and title.
    - **Inbox**: the number of files in `work/inbox/`.
    - Two closing lines: "Ways of working: `work/ways-of-working.md`" and "Search the records before asserting anything about this project."

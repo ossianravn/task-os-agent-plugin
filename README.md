@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/version-0.6.0-1f5f8b" alt="Version 0.6.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/version-0.8.0-1f5f8b" alt="Version 0.8.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@ Everything lives as plain files in the folder you already work from, so the assi
 | Work | "Draft the Q3 summary for the board." | Writes it in Anna's format and the board's language, checks each figure against what its source can show, and records the draft |
 | In passing | "Anna needs it by Friday now." | Moves the deadline on the task and notes that Anna said so |
 | A week later | "Anna says her 41% counted a test send." | Corrects the record, finds the summary and the mail that carried the 41%, and drafts a correction to Anna |
-| Evening | "That's it for today." | Writes the handoff: goal, state, blockers and one next action, and redraws where you stopped on the board |
+| Evening | "That's it for today." | Writes the handoff: goal, state, what was checked and what was not, blockers and one next action, and redraws where you stopped on the board |
 
 It keeps the books as it goes, and you can still say "log this" whenever you want something kept. Tomorrow you can open Codex instead of Claude Code, or the other way round; the brief is the same.
 
@@ -159,7 +159,7 @@ Claude Code and Codex both load `AGENTS.md` when a session starts, and the Task 
 
   At the end of a reply it tells you in one line what it kept, so you can watch the books being kept without them crowding the conversation.
 - **Check before it goes out.** Anything addressed to someone else goes through the `verify` skill. It checks each statement against the records and against what its source can show, and runs your own writing checklists. You get a table of what holds and line edits for what doesn't; your draft keeps its order and wording.
-- **Hand off.** When the work stops or you sign off, the `handoff` skill writes goal, state, blockers and one next action for each workstream the session touched, and rewrites `work/views/overview.md`, one page on where everything stands.
+- **Hand off.** When the work stops or you sign off, the `handoff` skill writes goal, state, blockers and one next action for each workstream the session worked on, and rewrites `work/views/overview.md`, one page on where everything stands. Where the work has them, it adds the working state the next session must find or recreate (the branch and revision, local changes, what is running), each check with its result, what was not checked, and the lessons the next step rests on. What still holds from the workstream's previous handoff is carried over, so an unchecked item stays in view until someone checks it.
 - **Show it on the board.** With Pele Board installed, the brief puts the project on a live board in your browser: your tasks by status, and where you stopped. When a task changes, its card moves; the handoff redraws the plan. The board is a view of `work/`, drawn again at the start of every session, so your project lives in one place: the files.
 
 <p align="center">
@@ -617,7 +617,7 @@ claude plugin install task-os-decide@task-os
 claude plugin install task-os-instructions@task-os
 ```
 
-Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.7.0 and the new modules at 0.2.0.
+Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.8.0 and the new modules at 0.2.0.
 
 In Codex, run:
 
@@ -629,7 +629,7 @@ codex plugin add task-os-decide@task-os
 codex plugin add task-os-instructions@task-os
 ```
 
-Then start a new Codex session. `codex plugin list` should show `task-os` at 0.7.0 and the new modules at 0.2.0; the upgrade updates the core by itself.
+Then start a new Codex session. `codex plugin list` should show `task-os` at 0.8.0 and the new modules at 0.2.0; the upgrade updates the core by itself.
 
 Leave out the lines for a module you never had or no longer want.
 

@@ -58,6 +58,17 @@ Upgrade from 0.6.0, after pushing `b17787d`: core 0.6.0 with `task-os-grill` and
 
 Not exercised for 0.7.0: either module in a live hub, `setup` recommending Agent Copywriting, and a draft written with its `copywriting` skill and then checked by `verify`.
 
+### Core 0.8.0, 2026-12-03
+
+The handoff gained `working_state`, `verification`, `not_verified` and `lessons`, a step that carries over what still holds from the workstream's previous handoff, and titles for the decisions and lessons it cites in `brief` ([decision 015](docs/decisions/015-handoff-working-state-and-verification.md)). The managed block stays `v0.5`, and no skill description changed. Checked against the local working tree.
+
+| Host | Version | Source | Check | Outcome |
+| --- | --- | --- | --- | --- |
+| Claude Code | 2.1.325 | local checkout | `claude plugin validate` on the marketplace and the three plugins | passed |
+| Claude Code | 2.1.325 | a subagent given only the changed `handoff` and `brief` skills, the record format and a session-end situation taken from a live project | a cold run: list the steps you would take and where you had to guess | the steps matched the intent: it dropped the working-state line that was no longer true, carried over the unverified item, the blocker and the lesson, and put a check it could not run under `not_verified` with who can run it. It guessed in 10 places; the skills were revised for all of them, without a second run |
+
+Not exercised for 0.8.0: `handoff` and `brief` in a live hub, a handoff carried over across two real sessions, `brief` staying under 1,500 tokens with the new fields, Codex, and installs from GitHub.
+
 Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Codex desktop app, WSL and macOS. open-cu, Pele Board and Agent Copywriting install from their own marketplaces, with the commands their READMEs document; their own compatibility records cover those installs, and this repo has not repeated them.
 
 ## Host behaviour observed

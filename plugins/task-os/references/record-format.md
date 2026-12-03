@@ -145,8 +145,12 @@ deliverable:                     # only when something addressed to someone else
 # handoff: one per session and workstream; workstream_id is required
 goal: The outcome being worked toward
 state: [What is true now, with record ids]
+working_state: [What the next session must find or recreate: branch and revision, local changes, what is running]  # optional
+verification: [A check, its result, and the revision or circumstances it applies to]  # optional
+not_verified: [What was changed but not checked, or a check that could not be run, and what or who would check it]  # optional
 evidence: [<ids>]
 decisions: [<ids>]
+lessons: [<ids>]                 # optional
 artifacts: [<workspace-relative paths>]
 blockers: [What stops progress, and who can unblock it]
 next_action: The one next step, concrete enough to start without asking
@@ -212,6 +216,10 @@ source_path: <workspace-relative path>
 ```
 
 A system record's body holds its operating notes: how to get in, which profile or filter to pick, quirks and workarounds, each with its date. A route that is `unknown` has not been used since it was recorded; set `state` and `checked_at` each time you use it or it fails.
+
+A handoff's `working_state`, `verification`, `not_verified` and `lessons` are optional: leave out a field that would be empty. `working_state` holds what belongs to the moment and has no record of its own. It may name a folder outside the hub, such as a code repository, by its absolute path. How to operate a system, such as a build command or a sign-in step, stays in its system record. A `verification` line says what a check showed when it ran; after a later change to what it checked, the line moves to `not_verified`. A check result that will be stated to someone else is also captured as a `finding`.
+
+A lesson's body says what was tried, what happened and under which conditions, and for a failed approach what would make a retry worthwhile.
 
 ## Documents that are not records
 
