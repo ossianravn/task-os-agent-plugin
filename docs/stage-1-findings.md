@@ -61,3 +61,22 @@ All thirteen predicted fixes, and "No home for drafts" from the smoke test, went
 The live project from the 27 October review was compared with core 0.7.0 before its move. It writes its handoffs with a general handoff skill that keeps one `HANDOFF.md` per project, rewritten each time, with five sections: goal, current progress, what worked, what didn't work, and next steps. Task OS has not run there yet, so this entry is a prediction too.
 
 - **The handoff has no place for the moment's working state or for what was checked.** The project's handoff file carries the branch and revision of two code repositories, four modified files that are build noise and never committed, which previews were stopped, each check with its result and revision, and what was not checked. None of it fits `state`, which holds facts with record ids, and none of it has a record of its own. What worked and what failed can become `lesson` records, but a handoff does not cite them, and `brief` shows a handoff's ids without titles, so a fresh session does not see them. And because each session writes a new handoff, an unchecked item from two sessions ago drops out of sight. Fix: `working_state`, `verification`, `not_verified` and `lessons` on the handoff; `handoff` carries over what still holds from the workstream's previous handoff; `brief` writes the title of each decision and lesson the handoff cites ([decision 015](decisions/015-handoff-working-state-and-verification.md)).
+
+Then the project's size was compared with core 0.8.0: a 939-line log, eight open workstreams, about 35 open items, and an estimated 220 records on the first day. Four predictions, fixed in core 0.9.0 ([decision 016](decisions/016-stage-1-for-a-large-project.md)):
+
+- **The brief opens every record.** Its cost grew with each record, and nobody had measured it past 17. Fix: a script reads the records and prints the brief, the overview and the board.
+- **A workstream has no status.** "Not done" had to be read from free text, and nothing decided which five workstreams the brief showed. Fix: `workstream_status`, and an order for the brief's workstreams and tasks.
+- **Setup cannot take a long log in pieces, or say what it moved.** The host's file reader stops at line 278 of 939 in one call, and an interrupted setup could not tell what it had captured. Fix: `work/adoption.md`, with a row for each part of the old files.
+- **Limits on what the agent may do load only before writing to someone.** A session that builds and deploys never sees them. Fix: "Limits on acting" in `AGENTS.md`.
+
+Left for the week of use to confirm, unchanged in core 0.9.0:
+
+- The log's status sections: four stacked ones, 245 lines, and no line saying a retired log is frozen.
+- Setup checks only the folder's own instruction files for conflicts, not the user's global ones.
+- Claude Code asks every session to save preferences in its own memory, against the block.
+- Observations from the old log arrive as findings their source cannot settle, and nobody is told how many.
+- Setup records a sent deliverable only when open work builds on it, so a late correction can miss one.
+- An OK for a change outside the folder is not saved. Stage 2 plans `approval` records; a standing OK has no form yet.
+- A stance or topic note longer than a line has no home.
+- Sessions started in a code folder outside the hub load no records. Stage 2 plans attachments.
+- `handoff` does not say whether a passed check needs a record.

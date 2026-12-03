@@ -69,6 +69,19 @@ The handoff gained `working_state`, `verification`, `not_verified` and `lessons`
 
 Not exercised for 0.8.0: `handoff` and `brief` in a live hub, a handoff carried over across two real sessions, `brief` staying under 1,500 tokens with the new fields, Codex, and installs from GitHub.
 
+### Core 0.9.0 and `task-os-instructions` 0.2.1, 2026-12-03
+
+`scripts/hub.mjs` prints the brief, the overview and the board; workstreams gained `workstream_status`; setup writes `work/adoption.md` and can run over several sessions; limits on acting go in `AGENTS.md` ([decision 016](docs/decisions/016-stage-1-for-a-large-project.md)). The managed block stays `v0.5`, and no skill description changed. Checked against the local working tree.
+
+| Host | Version | Source | Check | Outcome |
+| --- | --- | --- | --- | --- |
+| Node | 24.19.0 | local checkout | `hub.mjs` on a generated hub with 223 records, from a subfolder with a space in its name, with one record of broken YAML, without a profile, and outside a hub | the brief takes 0.15 seconds and about 4,400 characters (about 1,100 tokens); the broken record is listed; the other cases work |
+| Pele Board | installed copy | same | the board's Mermaid form, with brackets, braces, quotes and Danish letters in task titles | renders as written; angle brackets do not, so the script replaces them |
+| Claude Code and Codex CLI | 2.1.325 and 0.163.0 | local checkout, isolated `CLAUDE_CONFIG_DIR` and `CODEX_HOME` | `claude plugin validate` on the marketplace and the three plugins; install of the core in both hosts | passed. The script and its YAML library are in both plugin caches, and the script runs from Codex's |
+| Claude Code | 2.1.325 | subagents with no context | cold runs of `setup` on a long log with an interruption, and of `brief`, `capture` and `handoff` in the generated hub | `setup` put the limits in place only after the history was captured, and the brief showed an old next action for a workstream changed after its handoff; both fixed. A second run of `setup` had the limits in force from the first session; the smaller losses it found were fixed without a third run |
+
+Not exercised for 0.9.0: `setup` on a real folder, `brief` in a live hub, a live Codex session, and installs from GitHub.
+
 Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Codex desktop app, WSL and macOS. open-cu, Pele Board and Agent Copywriting install from their own marketplaces, with the commands their READMEs document; their own compatibility records cover those installs, and this repo has not repeated them.
 
 ## Host behaviour observed

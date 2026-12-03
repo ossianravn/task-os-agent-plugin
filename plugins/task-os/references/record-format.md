@@ -167,6 +167,7 @@ due: 2026-10-19                  # optional
 external: { system: jira, ref: ACME-1204, last_observed_status: In Progress, observed_at: 2026-10-13T09:00:00.000Z }  # optional
 
 # workstream
+workstream_status: active        # active | waiting | parked | done
 outcome: What the workstream delivers
 state: Free text, with record ids
 depends_on: []
@@ -215,6 +216,8 @@ next_action: What would settle it
 source_path: <workspace-relative path>
 ```
 
+A workstream is `active` while someone works on it, `waiting` when every next step is someone else's, `parked` when the user has set it aside, and `done` when its outcome is delivered. Read a workstream without `workstream_status` as `active`.
+
 A system record's body holds its operating notes: how to get in, which profile or filter to pick, quirks and workarounds, each with its date. A route that is `unknown` has not been used since it was recorded; set `state` and `checked_at` each time you use it or it fails.
 
 A handoff's `working_state`, `verification`, `not_verified` and `lessons` are optional: leave out a field that would be empty. `working_state` holds what belongs to the moment and has no record of its own. It may name a folder outside the hub, such as a code repository, by its absolute path. How to operate a system, such as a build command or a sign-in step, stays in its system record. A `verification` line says what a check showed when it ran; after a later change to what it checked, the line moves to `not_verified`. A check result that will be stated to someone else is also captured as a `finding`.
@@ -223,27 +226,11 @@ A lesson's body says what was tried, what happened and under which conditions, a
 
 ## Documents that are not records
 
-`work/context.md`, `work/ways-of-working.md` and `work/glossary.md` are plain markdown without frontmatter, created from the plugin's `templates/`. A glossary term is a row in the table in `work/glossary.md`.
+`work/context.md`, `work/ways-of-working.md`, `work/glossary.md` and `work/adoption.md` are plain markdown without frontmatter, created from the plugin's `templates/`. A glossary term is a row in the table in `work/glossary.md`. `work/adoption.md` says where setup put each part of the project's old files.
 
 ### The overview
 
-`work/views/overview.md` shows where the project stands now. `handoff` rewrites it from the records each time; nobody edits it by hand. It starts with a comment naming the generation time and the ids it was drawn from, then:
-
-```markdown
-<!-- taskos:generated 2026-10-27T16:40:00.000Z from 019a…, 019a… -->
-# <Project name>: where things stand
-
-## Workstreams
-- **<Workstream>**: <state>. Next: <next action from its newest handoff> (<handoff date>).
-
-## Tasks
-- T-2 <title>: waiting on <what>. Next: <next action>.
-
-## Broken routes
-- <System> in <host>, through <tool>: <note> (<checked_at>).
-```
-
-List every workstream that is not done, the `active` and `waiting` tasks, and every route whose `state` is `broken`. Leave out a section that has nothing in it.
+`work/views/overview.md` shows where the project stands now: every workstream that is not done with its next action, the active and waiting tasks, how many more are in the backlog, and each broken route. `node "<plugin>/scripts/hub.mjs" overview` writes it from the records; nobody edits it by hand.
 
 ## Content rules
 

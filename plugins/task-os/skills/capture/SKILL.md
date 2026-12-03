@@ -14,9 +14,10 @@ Capture right after it happens, before you move on:
 - A fact arrives from a source (a mail, ticket, export, query result, meeting note, or an app or site read on screen): a `finding` that cites it.
 - Someone with authority decides something, or the user does: a `decision`.
 - New work appears (a request, a promise the user made, a follow-up, a deadline): a `task` with owner and next step.
-- Work changes (done, blocked, waiting on someone, a new deadline): update the task.
+- Work changes (done, blocked, waiting on someone, a new deadline): update the task. The user sets a whole workstream aside or takes it up again: its `workstream_status`.
 - New information contradicts a record: a `correction`, or ask the user when it is unclear which holds.
 - Someone states how they want things done, a stance, or what they already know: their person record, or `work/ways-of-working.md`. Never the host's own memory.
+- The user limits what you may do, such as a system you never change: one line under `## Limits on acting` in the hub's `AGENTS.md`, above the Task OS block, because that file loads in every session. Add the heading when it is missing.
 - A deliverable is drafted, sent, delivered or published: `progress` with a `deliverable` block naming the records it carries, its recipients and where it lives.
 - A route to a system works, breaks or comes back: its `state` and `checked_at` in the system record. You learn how to operate a system (which profile, a filter, a workaround): the system record's operating notes.
 - You learn what a source can or cannot show: the system record's `can_show` or `cannot_show`.
@@ -46,7 +47,7 @@ Leave out small talk, your own intermediate steps, and guesses nobody relies on.
 4. Before you correct or cite an earlier record, search `work/` for its id under `supersedes` and use the record that is current.
 5. Mint ids with `node "<plugin>/scripts/new-id.mjs" <count>`, then write the files. After writing a new task, list `work/tasks/` again: when another task has the same number, rename yours to the next free number and change its `number`.
 6. Update what the new records affect:
-   - A decision updates the `state` of its workstream.
+   - A decision or a finding that changes where a workstream stands updates its `state` and `next_action`.
    - A change the user reports goes straight into the task.
    - A status seen in an external system goes in the task's `external.last_observed_status`, with `observed_at`. Propose the matching `task_status` change to the user and apply it only on their yes.
    - A sent, delivered or published deliverable lists in `carries` the records its statements rest on: take them from the Task OS `verify` table when the draft was checked.

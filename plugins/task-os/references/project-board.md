@@ -7,19 +7,7 @@ Draw two diagrams, always with these ids, so each update replaces the one before
 ## `taskos-tasks`: the tasks by status
 
 - Title: `Tasks · <workspace name>`. Caption: the next step, in one sentence.
-- A Mermaid `kanban` with the columns that have cards, in this order: Active, Waiting, Backlog, Done.
-- One card per task: `T-<n> <title>`, plus `· waits on <what>` for a waiting task. Put the owner's first name in `assigned`, and a ticket's key in `ticket` when the task tracks one.
-- Done holds the five most recently finished tasks.
-
-```mermaid
-kanban
-  active[Active]
-    t2[T-2 Get the missing Q3 data from Anna]@{ assigned: 'Kim' }
-  waiting[Waiting]
-    t3[T-3 Write the Q3 summary for the board · waits on T-2]@{ assigned: 'Kim' }
-  done[Done]
-    t1[T-1 Check what the export covers]@{ assigned: 'Kim' }
-```
+- Source: what `node "<plugin>/scripts/hub.mjs" board` prints, passed on as it is. `<plugin>` is the plugin root, one folder above this file's folder. It puts each task in its status column, with the five most recently finished under Done. When it prints "No tasks yet.", skip this diagram.
 
 ## `taskos-plan`: where we stopped
 

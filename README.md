@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/version-0.8.0-1f5f8b" alt="Version 0.8.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/version-0.9.0-1f5f8b" alt="Version 0.9.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
 </p>
 
 <p align="center">
@@ -134,7 +134,9 @@ Every preference points at the lines it came from.
 **Good to know**
 
 - **Time.** On the five-file test folder, setup took about nine minutes and 90 agent turns. On a big folder it reads only what the picture needs: a few files stand for a folder of similar ones, and the data you leave out is never opened. You run it once per project.
-- **Stop and resume.** Setup saves your answers after each one, in `.taskos/local/setup-state.yaml`, and picks up at the next open question.
+- **Stop and resume.** Setup saves each answer and each finished step, and takes a long log in parts, so it can run over several sessions.
+- **See what came across.** `work/adoption.md` lists each part of your old log, handoff file and memory notes, and whether it was moved, kept where it is or left out.
+- **Limits hold in every session.** Rules about what the agent may do, such as a system it never changes, go into your `AGENTS.md` once you confirm them.
 - **Run it again** after big changes. It refreshes its block in `AGENTS.md`, keeps your edits, and asks what has changed.
 
 ### 2. Every session follows the same routine
@@ -600,6 +602,8 @@ Known limits in stage 1, beyond those under [How it gets there](#how-it-gets-the
 
 Removing the plugin leaves your folders and records as they are. open-cu, Pele Board and Agent Copywriting update and uninstall through their own marketplaces, as their READMEs show.
 
+After an update to 0.9.0, the first brief in each project asks your agent to give every workstream a status: active, waiting, parked or done. Your files need no other change.
+
 ### If you installed Task OS before 0.7.0
 
 Version 0.7.0 gave the two optional modules new names and new skills of Task OS's own: `task-os-grill` became `task-os-decide`, and `task-os-writing` became `task-os-instructions`. Your records, the block in your `AGENTS.md` and the five core skills work as before.
@@ -617,7 +621,7 @@ claude plugin install task-os-decide@task-os
 claude plugin install task-os-instructions@task-os
 ```
 
-Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.8.0 and the new modules at 0.2.0.
+Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.9.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.1.
 
 In Codex, run:
 
@@ -629,7 +633,7 @@ codex plugin add task-os-decide@task-os
 codex plugin add task-os-instructions@task-os
 ```
 
-Then start a new Codex session. `codex plugin list` should show `task-os` at 0.8.0 and the new modules at 0.2.0; the upgrade updates the core by itself.
+Then start a new Codex session. `codex plugin list` should show `task-os` at 0.9.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.1; the upgrade updates the core by itself.
 
 Leave out the lines for a module you never had or no longer want.
 

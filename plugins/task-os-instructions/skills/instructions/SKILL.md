@@ -16,6 +16,7 @@ Before you write, read the file you are changing, `work/glossary.md`, and the de
 | Text | Loads | Limit |
 | --- | --- | --- |
 | The managed block in `AGENTS.md` | in every session | 15 lines |
+| "Limits on acting" in `AGENTS.md`, outside the block | in every session | eight lines, one per limit on what the agent may do |
 | A skill's `description` | in every session, in the skill list | under 200 characters, because Codex shows no more |
 | `work/ways-of-working.md` | before anything goes to someone else, because the block sends the agent there | one line per default |
 | A `SKILL.md` body | when the skill runs | what its steps need |
