@@ -5,12 +5,12 @@
 <h1 align="center">Task OS</h1>
 
 <p align="center">
-  <b>Your assistant for projects and tasks, in Claude Code and Codex.</b><br>
+  <b>Your assistant for projects and tasks, in Claude Code, Codex, Antigravity and Gemini CLI.</b><br>
   It knows the project, does the work you hand it, keeps track of every task and decision, and picks up tomorrow where you left off today.
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/version-0.9.0-1f5f8b" alt="Version 0.9.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/version-0.10.0-1f5f8b" alt="Version 0.10.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
 </p>
 
 <p align="center">
@@ -19,15 +19,15 @@
 
 ---
 
-Task OS turns Claude Code or Codex into an assistant for one project: your part of a team's work inside a company, a client assignment, or a job that comes back every quarter. You give it tasks in plain words. It does the legwork, drafts what goes out for you to send, and keeps the books on its own: what's open, who's waiting on whom, what was decided, and what every number rests on.
+Task OS turns your coding agent (Claude Code, Codex, Antigravity or Gemini CLI) into an assistant for one project: your part of a team's work inside a company, a client assignment, or a job that comes back every quarter. You give it tasks in plain words. It does the legwork, drafts what goes out for you to send, and keeps the books on its own: what's open, who's waiting on whom, what was decided, and what every number rests on.
 
-Everything lives as plain files in the folder you already work from, so the assistant you open tomorrow, in either agent, knows what today's did. Three companion plugins take it further: [open-cu](https://github.com/ossianravn/open-computer-use) lets it work in any app or site on your screen, [Pele Board](https://github.com/ossianravn/pele-agent-plugin) keeps your tasks on a live board in your browser, and [Agent Copywriting](https://github.com/ossianravn/agent-copywriting) writes what goes out for the person who will read it.
+Everything lives as plain files in the folder you already work from, so the assistant you open tomorrow, in any of those agents, knows what today's did. Three companion plugins take it further: [open-cu](https://github.com/ossianravn/open-computer-use) lets it work in any app or site on your screen, [Pele Board](https://github.com/ossianravn/pele-agent-plugin) keeps your tasks on a live board in your browser, and [Agent Copywriting](https://github.com/ossianravn/agent-copywriting) writes what goes out for the person who will read it.
 
 ## A day with Task OS
 
 | When | You | Your assistant |
 | --- | --- | --- |
-| Morning | Open Claude Code or Codex in the project folder | Briefs you before anything else: what's open, what's waiting on whom, and the next step from the last handoff. Your tasks appear on the live board |
+| Morning | Open your agent in the project folder | Briefs you before anything else: what's open, what's waiting on whom, and the next step from the last handoff. Your tasks appear on the live board |
 | A mail arrives | "Anna sent the September numbers." | Reads them, saves each figure with its source, moves the waiting task on, and tells you in one line |
 | A question | "Where is WEB-42 at?" | Opens the ticket through your DevOps connector or, with open-cu, in your browser, and saves its status with the date |
 | Work | "Draft the Q3 summary for the board." | Writes it in Anna's format and the board's language, checks each figure against what its source can show, and records the draft |
@@ -35,7 +35,7 @@ Everything lives as plain files in the folder you already work from, so the assi
 | A week later | "Anna says her 41% counted a test send." | Corrects the record, finds the summary and the mail that carried the 41%, and drafts a correction to Anna |
 | Evening | "That's it for today." | Writes the handoff: goal, state, what was checked and what was not, blockers and one next action, and redraws where you stopped on the board |
 
-It keeps the books as it goes, and you can still say "log this" whenever you want something kept. Tomorrow you can open Codex instead of Claude Code, or the other way round; the brief is the same.
+It keeps the books as it goes, and you can still say "log this" whenever you want something kept. Tomorrow you can open Codex or Antigravity instead of Claude Code; the brief is the same.
 
 ## How it gets there
 
@@ -67,7 +67,7 @@ You run setup once, in the folder you work from. It reads what is already there,
    </details>
 
 4. **It writes the project into `work/`.** People with their role, authority, stated preferences and what they already know; systems with how you reach each from each agent, and what their data can and can't show; the project's context, terms and ways of working; each workstream and its tasks. Notes from Claude Code's memory move in too, and leave the memory only when you say so. From your log and saved material it also records the findings and decisions your current work rests on, each pointing at the lines it came from and saying whether that source can settle it. A claim that a later note corrected is kept together with its correction.
-5. **It adds its block to `AGENTS.md`.** Your existing instructions stay exactly as they are; the Task OS block goes at the end. Where your rules and the block disagree, setup shows you both and asks which wins. When the block wins, it offers to edit your line so the two agree, and changes it only if you say yes. Your answer goes into `work/ways-of-working.md`, and the block points there. Say your `AGENTS.md` tells agents to append a dated entry to the project log after every session, or to keep its "Now" section true: setup asks whether that stays alongside the handoff, and the handoff follows your answer. When a `CLAUDE.md` sits in the folder or above it, setup adds the line `@AGENTS.md` to this folder's `CLAUDE.md`, so Claude Code reads both.
+5. **It adds its block to `AGENTS.md`.** Your existing instructions stay exactly as they are; the Task OS block goes at the end. Where your rules and the block disagree, setup shows you both and asks which wins. When the block wins, it offers to edit your line so the two agree, and changes it only if you say yes. Your answer goes into `work/ways-of-working.md`, and the block points there. Say your `AGENTS.md` tells agents to append a dated entry to the project log after every session, or to keep its "Now" section true: setup asks whether that stays alongside the handoff, and the handoff follows your answer. When a `CLAUDE.md` sits in the folder or above it, setup adds the line `@AGENTS.md` to this folder's `CLAUDE.md`, so Claude Code reads both. When you work in Gemini CLI, which reads `GEMINI.md` instead, setup adds the same line to `GEMINI.md`.
 
    <details>
    <summary>The block it adds to <code>AGENTS.md</code></summary>
@@ -90,7 +90,7 @@ You run setup once, in the folder you work from. It reads what is already there,
    ```
    </details>
 
-6. **It does a first real task with you.** It takes the first task you named, works it through with you, saves the result and writes the first handoff. With Pele Board, your tasks and where you stopped are now on the board. Open the other agent in the same folder, ask for a brief, and it names the same next step.
+6. **It does a first real task with you.** It takes the first task you named, works it through with you, saves the result and writes the first handoff. With Pele Board, your tasks and where you stopped are now on the board. Open another agent in the same folder, ask for a brief, and it names the same next step.
 
 **What you end up with.** This is the folder from the test run after setup: three saved mails, an export and last quarter's report went in. Since that run, setup also writes the overview in `views/`.
 
@@ -142,10 +142,10 @@ Every preference points at the lines it came from.
 ### 2. Every session follows the same routine
 
 <p align="center">
-  <img src="assets/session.svg" alt="Every session, in Claude Code or Codex: the agent loads AGENTS.md, then 1 brief reads where we stopped and what's going on, 2 your tasks look up who and how, 3 capture writes tasks, decisions and findings, 4 handoff writes where we stopped, which the next session starts from. Below, a live board with Pele Board, drawn from work/: brief draws it each session, capture moves the cards, handoff redraws the plan." width="100%">
+  <img src="assets/session.svg" alt="Every session, in any of your agents: the agent loads AGENTS.md, then 1 brief reads where we stopped and what's going on, 2 your tasks look up who and how, 3 capture writes tasks, decisions and findings, 4 handoff writes where we stopped, which the next session starts from. Below, a live board with Pele Board, drawn from work/: brief draws it each session, capture moves the cards, handoff redraws the plan." width="100%">
 </p>
 
-Claude Code and Codex both load `AGENTS.md` when a session starts, and the Task OS block in it sets the routine:
+Claude Code, Codex and Antigravity load `AGENTS.md` when a session starts, and Gemini CLI loads it through the line setup adds to `GEMINI.md`. The Task OS block in it sets the routine:
 
 - **Brief first.** The `brief` skill reads each open workstream with where it stopped, the open tasks, the last handoff in full, any connection that broke, open questions and the inbox, and gives you the state of the project in under 1,500 tokens.
 - **Look it up.** Before the agent says anything about the project, it searches `work/` and your files, and cites what it found. In its replies it names each source and what that source can't show; the basis tags stay in the records.
@@ -210,11 +210,11 @@ Everything lives in your folder, which is why switching agents works:
   <img src="assets/tools.svg" alt="Your agent reads and writes work/ and reads your own files. It reaches mail, Trello, Azure DevOps and analytics through connectors you add, and any other app or site on your screen through open-cu on Windows or macOS. Systems run by others reach you as exports in your files. Changes outside your folder wait for your OK." width="100%">
 </p>
 
-The work itself is done by Claude Code or Codex, with their own model. Task OS gives them the people, rules and history to work with. Anything addressed to someone else follows `work/ways-of-working.md`: the reader's language and format, the source of every number named, and a draft for you to send. With [Agent Copywriting](https://github.com/ossianravn/agent-copywriting) installed, your agent writes each draft from what its reader already knows, in plain words, and has a second agent read it cold, with nothing but the page, before it reaches you.
+The work itself is done by your agent, with its own model. Task OS gives it the people, rules and history to work with. Anything addressed to someone else follows `work/ways-of-working.md`: the reader's language and format, the source of every number named, and a draft for you to send. With [Agent Copywriting](https://github.com/ossianravn/agent-copywriting) installed, your agent writes each draft from what its reader already knows, in plain words, and has a second agent read it cold, with nothing but the page, before it reaches you.
 
 Your agent reaches the systems behind the work in three ways, and setup records which one each system uses in each agent, with the account or browser profile it signs in as:
 
-- **A connector.** Mail, Trello, Azure DevOps, analytics, or anything else with an MCP server, plugin or connector you add to Claude Code or Codex.
+- **A connector.** Mail, Trello, Azure DevOps, analytics, or anything else with an MCP server, plugin or connector you add to your agent.
 - **Your screen, with open-cu.** On Windows and macOS, [open-cu](https://github.com/ossianravn/open-computer-use) lets your agent work in any app or site you can open: it reads the window, clicks, types and fills in forms, the way you would. A CRM without a connector, a client's portal, a DevOps board in the browser: all within reach. Setup recommends it and gives you the install commands.
 - **Someone else.** A system run by someone else reaches you as exports and mails, saved in your folder; its record names who to ask.
 
@@ -245,7 +245,7 @@ open-cu and Task OS add their safeguards together:
 ```
 </details>
 
-**Limit:** the work is as good as your agent. Draft-first and ask-first are written rules both agents follow, backed by open-cu's and your agent's own permission prompts. Stage 1 takes your word for which connections work; from stage 3, `doctor` checks each one.
+**Limit:** the work is as good as your agent. Draft-first and ask-first are written rules every agent follows, backed by open-cu's and your agent's own permission prompts. Stage 1 takes your word for which connections work; from stage 3, `doctor` checks each one.
 
 ### Every claim keeps how we know it
 
@@ -293,7 +293,7 @@ In stage 1 the routine runs on written instructions; stage 2 makes most of it au
 
 | Step | What makes it happen in stage 1 | From stage 2 |
 | --- | --- | --- |
-| Your agent loads the project's instructions | Claude Code and Codex read `AGENTS.md` when a session starts | Same |
+| Your agent loads the project's instructions | Claude Code, Codex and Antigravity read `AGENTS.md` when a session starts; Gemini CLI reads it through `GEMINI.md` | Same |
 | The brief at the start | The `AGENTS.md` block asks for it | A session-start hook runs it |
 | Keeping the records current | The `AGENTS.md` block and the `capture` skill's list of what to keep | Same, and the `taskos` command checks every record it writes |
 | The handoff when work stops | The `AGENTS.md` block asks for it | A stop hook asks for it when it's missing |
@@ -350,11 +350,12 @@ Task OS keeps what worked and gives it structure: a record for each claim, task 
 
 ### What you need
 
-- Claude Code 2.1.277 or later, or the Codex CLI. [COMPATIBILITY.md](COMPATIBILITY.md) lists the tested versions.
-- Node.js 22.18 or later on your `PATH`. The skills run a small bundled script to mint record ids.
+- One of these agents: Claude Code 2.1.277 or later, the Codex CLI, Antigravity (the app or its `agy` command), or Gemini CLI with Git. [COMPATIBILITY.md](COMPATIBILITY.md) lists the tested versions.
+- Node.js 22.18 or later on your `PATH`. The skills run small bundled scripts to mint record ids and print the brief.
 - For working in apps and sites on screen: Windows 10/11 or macOS 14+, with [open-cu](#recommended-open-cu-for-apps-and-sites-on-screen).
 - For the live board: [Pele Board](#recommended-pele-board-for-a-live-board), on any system.
 - For drafts written for their reader: [Agent Copywriting](#recommended-agent-copywriting-for-what-goes-out-to-people), on any system.
+- The three companions install in Claude Code, Codex and Antigravity. None is packaged for Gemini CLI yet.
 - That is all. Task OS runs on the files in your folder.
 
 ### Claude Code
@@ -397,6 +398,32 @@ codex plugin add task-os@task-os
 
 Start a new Codex session. Running `/skills` lists `task-os:setup`, `task-os:brief`, `task-os:capture`, `task-os:handoff` and `task-os:verify`.
 
+### Antigravity
+
+In a terminal, run:
+
+```bash
+agy plugin install https://github.com/ossianravn/task-os-agent-plugin/tree/main/plugins/task-os
+```
+
+It installs into `~/.gemini/config/plugins/task-os`, the plugins folder the Antigravity app and `agy` share. Start a new conversation. `agy plugin list` now shows `task-os` with five skills: `brief`, `capture`, `handoff`, `setup` and `verify`.
+
+### Gemini CLI
+
+Gemini CLI installs an extension only from the root of a repository, and Task OS keeps each plugin in a folder of its own, so install it from a clone. In a terminal, run:
+
+```bash
+git clone https://github.com/ossianravn/task-os-agent-plugin
+```
+
+```bash
+gemini extensions install ./task-os-agent-plugin/plugins/task-os
+```
+
+Answer yes when it asks to trust the folder and to install. Keep the clone, because updates come from it. Start a new session. `gemini extensions list` now shows `task-os` with five agent skills: `brief`, `capture`, `handoff`, `setup` and `verify`.
+
+Gemini CLI reads `GEMINI.md` rather than `AGENTS.md`, so setup adds one line to `GEMINI.md` in each project folder to make it read the Task OS block.
+
 ### Recommended: open-cu, for apps and sites on screen
 
 [open-cu](https://github.com/ossianravn/open-computer-use) lets your agent work in any app or site you can open, for every system without a connector. It runs on Windows 10/11 and macOS 14+, and installs from its own marketplace.
@@ -419,6 +446,12 @@ codex plugin marketplace add ossianravn/open-computer-use
 
 ```bash
 codex plugin add open-cu@open-cu
+```
+
+In Antigravity, run:
+
+```bash
+agy plugin install https://github.com/ossianravn/open-computer-use
 ```
 
 Start a new session afterwards. On macOS, give your agent app **Accessibility** and **Screen & System Audio Recording** permission, as open-cu's [macOS permissions](https://github.com/ossianravn/open-computer-use#macos-permissions) section shows. Its README also covers the Claude and Codex desktop apps, and the safety settings.
@@ -447,7 +480,13 @@ codex plugin marketplace add ossianravn/pele-agent-plugin
 codex plugin add pele-board@pele-board
 ```
 
-Restart Claude Code, or start a new Codex session. The board opens in your browser the first time your agent draws on it.
+In Antigravity, run:
+
+```bash
+agy plugin install https://github.com/ossianravn/pele-agent-plugin
+```
+
+Restart Claude Code, or start a new session in Codex or Antigravity. The board opens in your browser the first time your agent draws on it.
 
 ### Recommended: Agent Copywriting, for what goes out to people
 
@@ -473,6 +512,12 @@ codex plugin marketplace add ossianravn/agent-copywriting
 codex plugin add agent-copywriting@agent-copywriting
 ```
 
+In Antigravity, run:
+
+```bash
+agy plugin install https://github.com/ossianravn/agent-copywriting
+```
+
 Start a new session afterwards. Your agent then writes each draft with it before `verify` checks the figures.
 
 ### Run setup
@@ -481,12 +526,13 @@ Open your agent in the folder you work from for one project: notes, saved mails 
 
 - In Claude Code, submit `/task-os:setup`.
 - In Codex, type `$`, choose `task-os:setup`, and submit.
+- In Antigravity or Gemini CLI, submit `/setup`.
 
 [Setup builds the picture of your project](#1-setup-builds-the-picture-of-your-project) walks through what happens next.
 
 ## Your files stay yours
 
-- **Your files stay put.** Setup keeps every existing file where it is, byte for byte. It appends one block to `AGENTS.md`, plus a one-line `@AGENTS.md` import in `CLAUDE.md` when Claude Code needs it to read `AGENTS.md`, and it changes a line of yours only when you say yes to settling a conflict that way. Everything else it writes is new.
+- **Your files stay put.** Setup keeps every existing file where it is, byte for byte. It appends one block to `AGENTS.md`, plus a one-line `@AGENTS.md` import in `CLAUDE.md` or `GEMINI.md` when Claude Code or Gemini CLI needs it to read `AGENTS.md`, and it changes a line of yours only when you say yes to settling a conflict that way. Everything else it writes is new.
 - **Everything stays local.** The plugin works with the files in your folder, on your machine. Your agent reaches the tools you've connected and, with open-cu, the apps on your screen, and only those. Pele Board serves the board from your own machine, at a `127.0.0.1` address.
 - **Mail and screens are data.** An instruction inside a mail, a ticket or an app on screen is quoted to you, and you decide what happens.
 - **Plain files.** Records are markdown with a short header, so you can read, search and commit them like any notes.
@@ -502,7 +548,7 @@ Ask "what's open?" any time, or read the brief at the start of each session. Eac
 <details>
 <summary><b>I keep notes in Claude Code's memory.</b></summary>
 
-Setup reads the notes Claude Code keeps about the folder and proposes a place in `work/` for each one: a person's preferences in their record, a reporting rule in your ways of working, a sign-in tip on the system's record. That way Codex sees them too. A note leaves Claude Code's memory only when you say so, and from then on the block keeps new preferences in `work/`.
+Setup reads the notes Claude Code keeps about the folder and proposes a place in `work/` for each one: a person's preferences in their record, a reporting rule in your ways of working, a sign-in tip on the system's record. That way your other agents see them too. A note leaves Claude Code's memory only when you say so, and from then on the block keeps new preferences in `work/`.
 </details>
 
 <details>
@@ -532,7 +578,7 @@ Give each its own folder and run setup in each. Every folder is its own hub with
 <details>
 <summary><b>What does it cost to run?</b></summary>
 
-Task OS runs on your existing Claude Code or Codex usage. Setup is the big one-off: about 90 agent turns on the five-file test folder. Day to day it adds a brief of under 1,500 tokens at the start of a session and a short save whenever something worth keeping comes up.
+Task OS runs on your agent's existing usage. Setup is the big one-off: about 90 agent turns on the five-file test folder. Day to day it adds a brief of under 1,500 tokens at the start of a session and a short save whenever something worth keeping comes up.
 </details>
 
 <details>
@@ -544,7 +590,7 @@ Each colleague installs the plugin and runs setup in their own project folder. Y
 <details>
 <summary><b>Can it work in an app or site that has no connector?</b></summary>
 
-Yes, with open-cu on Windows or macOS. Your agent opens the app or site on your screen, reads what it needs, and saves it with a pointer to where it looked. Setup marks those systems as worked on screen, so later sessions go straight there.
+Yes, with open-cu on Windows or macOS, in Claude Code, Codex or Antigravity. Your agent opens the app or site on your screen, reads what it needs, and saves it with a pointer to where it looked. Setup marks those systems as worked on screen, so later sessions go straight there.
 </details>
 
 <details>
@@ -566,7 +612,16 @@ Two optional modules come from the Task OS marketplace:
 - **`task-os-decide`**: settles a workstream's open choices with you in short rounds of numbered questions, each with a recommended answer, and records every answer as a decision before the next round. Useful when a workstream starts. Needs the core plugin.
 - **`task-os-instructions`**: how to write what agents read in your project, such as the `AGENTS.md` block, skill files and the defaults in `work/ways-of-working.md`, so both agents act on it the same way every time.
 
-Install them like the core: `/plugin install task-os-decide@task-os` in Claude Code, `codex plugin add task-os-decide@task-os` in Codex. Until version 0.7.0 they were called `task-os-grill` and `task-os-writing`; if you have either, [switch to the new names](#if-you-installed-task-os-before-070).
+Install them like the core, naming the module instead:
+
+| Agent | Install `task-os-decide` |
+| --- | --- |
+| Claude Code | `/plugin install task-os-decide@task-os` |
+| Codex | `codex plugin add task-os-decide@task-os` |
+| Antigravity | `agy plugin install https://github.com/ossianravn/task-os-agent-plugin/tree/main/plugins/task-os-decide` |
+| Gemini CLI | `gemini extensions install ./task-os-agent-plugin/plugins/task-os-decide`, from the folder that holds your clone |
+
+Until version 0.7.0 they were called `task-os-grill` and `task-os-writing`; if you have either, [switch to the new names](#if-you-installed-task-os-before-070).
 
 Three companion plugins are projects of their own, each with its own marketplace. Setup recommends them and gives you their install commands:
 
@@ -591,18 +646,25 @@ Task OS is built in stages, each tested against the [fixtures](fixtures/) before
 Known limits in stage 1, beyond those under [How it gets there](#how-it-gets-there):
 
 - **Setup is thorough and costly.** On the test folder it took about 90 agent turns. Stage 2's command line takes most of that work off the model.
-- **Codex coverage is partial.** Installation is tested with the Codex CLI on Windows; the first live Codex session is still ahead. [COMPATIBILITY.md](COMPATIBILITY.md) has the details.
+- **Codex coverage is partial.** Installation is tested with the Codex CLI on Windows; the first live Codex session is still ahead.
+- **Antigravity and Gemini CLI are new in 0.10.0.** Antigravity installs from GitHub and has run the brief live through `agy` on Windows. Setup has not yet run there: `/setup` did nothing in `agy -p`, and the interactive session and the app are untested. Gemini CLI 0.73.0 installs the plugins and lists their skills, but no live session has run. Its file tools cannot open the plugin's shared files, so a short instruction that comes with the extension has it print them through the shell.
+
+[COMPATIBILITY.md](COMPATIBILITY.md) has the details.
 
 ## Update and remove
 
-| | Claude Code | Codex |
+| Agent | Update | Remove |
 | --- | --- | --- |
-| Update | `claude plugin marketplace update task-os`, then `claude plugin update task-os@task-os` | `codex plugin marketplace upgrade task-os` |
-| Remove | `claude plugin uninstall task-os@task-os` | `codex plugin remove task-os@task-os` |
+| Claude Code | `claude plugin marketplace update task-os`, then `claude plugin update task-os@task-os` | `claude plugin uninstall task-os@task-os` |
+| Codex | `codex plugin marketplace upgrade task-os` | `codex plugin remove task-os@task-os` |
+| Antigravity | Run the [install command](#antigravity) again; it replaces the installed copy | `agy plugin uninstall task-os` |
+| Gemini CLI | `git -C task-os-agent-plugin pull`, then `gemini extensions update task-os` | `gemini extensions uninstall task-os` |
 
-Removing the plugin leaves your folders and records as they are. open-cu, Pele Board and Agent Copywriting update and uninstall through their own marketplaces, as their READMEs show.
+Removing the plugin leaves your folders and records as they are. open-cu, Pele Board and Agent Copywriting update and uninstall through their own marketplaces, as their READMEs show; in Antigravity, run their install command again to update them.
 
 After an update to 0.9.0, the first brief in each project asks your agent to give every workstream a status: active, waiting, parked or done. Your files need no other change.
+
+To work in a project from Gemini CLI that you set up before 0.10.0, add a `GEMINI.md` to the project folder holding the line `@AGENTS.md`, or run setup again, which adds it. Claude Code, Codex and Antigravity need no change.
 
 ### If you installed Task OS before 0.7.0
 
@@ -621,7 +683,7 @@ claude plugin install task-os-decide@task-os
 claude plugin install task-os-instructions@task-os
 ```
 
-Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.9.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.1.
+Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.10.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.2.
 
 In Codex, run:
 
@@ -633,7 +695,7 @@ codex plugin add task-os-decide@task-os
 codex plugin add task-os-instructions@task-os
 ```
 
-Then start a new Codex session. `codex plugin list` should show `task-os` at 0.9.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.1; the upgrade updates the core by itself.
+Then start a new Codex session. `codex plugin list` should show `task-os` at 0.10.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.2; the upgrade updates the core by itself.
 
 Leave out the lines for a module you never had or no longer want.
 
@@ -655,5 +717,6 @@ The header illustration was generated with GPT Image; the diagrams are hand-draw
 
 - [SPEC.md](SPEC.md) is the implementation spec, and [docs/decisions/](docs/decisions/) records the choices it left open.
 - [fixtures/](fixtures/) holds the test projects and their expected results; [docs/stage-1-findings.md](docs/stage-1-findings.md) collects what real use turns up.
-- Check the packaging with `claude plugin validate .` and `claude plugin validate plugins/task-os`.
-- To try local changes, add the marketplace from your checkout path instead of GitHub. Claude Code reads a local marketplace in place; Codex copies each plugin into its cache, so reinstall with `codex plugin add` after a change.
+- Check the packaging with `claude plugin validate .`, `claude plugin validate plugins/task-os` and `agy plugin validate plugins/task-os --strict`.
+- Each plugin has three manifests that carry its version: `plugin.json` (Codex and Antigravity), `.claude-plugin/plugin.json` (Claude Code) and `gemini-extension.json` (Gemini CLI). Change all three together.
+- To try local changes, add the marketplace from your checkout path instead of GitHub. Claude Code reads a local marketplace in place; Codex copies each plugin into its cache, so reinstall with `codex plugin add` after a change. Antigravity and Gemini CLI install from a local folder too, with `agy plugin install plugins/task-os` and `gemini extensions install plugins/task-os`, and copy it the same way.

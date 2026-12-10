@@ -8,6 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import yaml from './vendor/js-yaml.mjs';
+import { host } from './host.mjs';
 
 const RECORD_FOLDERS = ['records', 'tasks', 'workstreams', 'people', 'systems', 'evidence'];
 const HANDOFF_FIELDS = ['goal', 'state', 'working_state', 'verification', 'not_verified', 'evidence', 'decisions',
@@ -21,8 +22,6 @@ if (!hub) fail('This folder is not in a Task OS hub. The Task OS `setup` skill m
 
 const workspace = readYaml(join(hub, '.taskos/workspace.yaml'));
 const me = existsSync(join(hub, '.taskos/local/profile.yaml')) ? readYaml(join(hub, '.taskos/local/profile.yaml')).person : null;
-const env = process.env;
-const host = env.CODEX_THREAD_ID ? 'codex' : env.CLAUDECODE || env.CLAUDE_CODE_SESSION_ID ? 'claude-code' : null;
 
 const unreadable = [];
 const records = RECORD_FOLDERS.flatMap(readFolder);

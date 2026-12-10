@@ -5,7 +5,7 @@ description: Write this session's Task OS handoff - goal, state, evidence, decis
 
 # Task OS handoff
 
-Leave the next session, in either host, enough to continue every workstream this session worked on without the user restating anything. Write the records as [the record format](../../references/record-format.md) says. `<plugin>` is the plugin root, two folders above this skill's folder.
+Leave the next session, in any host, enough to continue every workstream this session worked on without the user restating anything. Write the records as [the record format](../../references/record-format.md) says. `<plugin>` is the plugin root, two folders above this skill's folder.
 
 1. Find the hub: the nearest `.taskos/workspace.yaml` at or above the working directory. If there is none, say so and stop.
 2. Save what is unsaved first: anything from this session not yet in a record goes through the Task OS `capture` skill, so the handoff can cite ids. That includes each approach that worked or failed in a way the next session would otherwise repeat, as a `lesson` that says what was tried and why it failed or worked. The procedure that works for one system goes in that system's record, and the lesson points there.

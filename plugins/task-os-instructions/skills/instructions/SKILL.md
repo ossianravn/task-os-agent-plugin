@@ -5,7 +5,7 @@ description: Write or review what agents read in a Task OS hub - the AGENTS.md b
 
 # Task OS instructions
 
-The reader of these files is an agent. It starts each session with nothing but what loads, takes each line as an instruction, and may be Claude Code today and Codex tomorrow. Write so that it does the same thing on every run, in either host.
+The reader of these files is an agent. It starts each session with nothing but what loads, takes each line as an instruction, and may be Claude Code today and Codex, Antigravity or Gemini CLI tomorrow. Write so that it does the same thing on every run, in any host.
 
 For text that people read, use the `copywriting` skill from Agent Copywriting when it is available.
 

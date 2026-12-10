@@ -82,6 +82,26 @@ Not exercised for 0.8.0: `handoff` and `brief` in a live hub, a handoff carried 
 
 Not exercised for 0.9.0: `setup` on a real folder, `brief` in a live hub, a live Codex session, and installs from GitHub.
 
+### Core 0.10.0 and `task-os-instructions` 0.2.2: Antigravity and Gemini CLI, 2026-12-10
+
+Two more hosts ([decision 017](docs/decisions/017-antigravity-and-gemini-cli.md)). Antigravity reads the existing `plugin.json` unchanged; Gemini CLI gets a `gemini-extension.json` in each plugin and a context file in the core. The scripts recognise both hosts, and setup adds `@AGENTS.md` to `GEMINI.md` for Gemini CLI. The managed block stays `v0.5`, and no skill description changed. All on Windows 11 Pro (10.0.26200), Node 24.19.0.
+
+| Host | Version | Source | Check | Outcome |
+| --- | --- | --- | --- | --- |
+| Antigravity CLI (`agy`) | 1.5.27 | local checkout | `agy plugin validate --strict` on the three plugins | passed. Notes only: the Agent Plugins `$schema` is recognised, and there is no logo |
+| Antigravity CLI | 1.5.27 | GitHub at `235a09a`, `…/tree/main/plugins/task-os`, isolated `USERPROFILE` | `plugin install`, `plugin list --json`, install again, `plugin uninstall` | installed with the five core skills and every bundled file (`scripts/`, `references/`, `templates/`); installing again replaced the copy; uninstall worked. `task-os-decide` installed the same way |
+| Antigravity CLI | 1.5.27 | GitHub, isolated `USERPROFILE` | `plugin install` of open-cu, Pele Board and Agent Copywriting from their repository URLs | all three installed with their skills and, for open-cu and Pele Board, their MCP servers. Their tools were not run |
+| Antigravity CLI | 1.5.27 | the core as a workspace plugin in a copy of `fixtures/project-b/folder`, print mode | "Brief me on this project", then `/brief` | both ran `brief`, which found the plugin root from the SKILL.md path, ran `hub.mjs` and read `references/record-format.md`, and said the folder is not a hub yet. `new-id.mjs` returned `host: antigravity` with the conversation id |
+| Antigravity CLI | 1.5.27 | same | `/setup`, and a probe skill with `disable-model-invocation: true` | **not expanded**: in print mode a skill marked that way stays out of the model's list and its `/name` does nothing. The docs say `/name` runs it; the interactive `agy` session and the app were not tried |
+| Gemini CLI | 0.73.0 | local checkout, isolated `GEMINI_CLI_HOME` | `extensions install` of the three plugin folders, `extensions list`, `skills list` | installed after the folder-trust prompt; seven skills listed and enabled, and the core's `gemini-context.md` loaded as a context file |
+| Gemini CLI | 0.73.0 | a copy of the core, isolated `GEMINI_CLI_HOME` | install at 0.9.9, raise the source to 0.10.0, `extensions update task-os` | updated to 0.10.0; Node printed a libuv assertion on exit afterwards |
+| Claude Code and Codex CLI | 2.1.337 and 0.163.0 | local checkout, isolated `CLAUDE_CONFIG_DIR` and `CODEX_HOME` | `claude plugin validate` on the marketplace and the three plugins; install of all three in both hosts; `codex debug prompt-input` | passed; installed as 0.10.0, 0.2.0 and 0.2.2; the model in Codex sees the four core skills and both modules, so the new files changed nothing there |
+| Node | 24.19.0 | local checkout | `new-id.mjs` under each host's variables, and with Claude Code's variables inherited by an Antigravity command | `antigravity`, `gemini-cli` (session null), `codex`, `claude-code`, and null with none; Antigravity wins over inherited Claude Code variables |
+
+Read from Gemini CLI 0.73.0's source, not observed in a session: it installs from GitHub only a repository whose root holds `gemini-extension.json` (`owner/repo`, no subfolder); its file tools open only the workspace and the active skill's own folder, so the core's context file tells it to print the plugin's shared files through the shell; it shows every skill as a `/name` command and ignores `disable-model-invocation`; it sets `GEMINI_CLI=1` on shell commands and exports no session id; and `@AGENTS.md` in `GEMINI.md` is an import.
+
+Not exercised for 0.10.0: a live Gemini CLI session (no sign-in on this machine), `/setup` in Antigravity's interactive session and app, setup and capture in either new host, and macOS.
+
 Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Codex desktop app, WSL and macOS. open-cu, Pele Board and Agent Copywriting install from their own marketplaces, with the commands their READMEs document; their own compatibility records cover those installs, and this repo has not repeated them.
 
 ## Host behaviour observed
@@ -92,3 +112,6 @@ Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Cod
 - Codex also loads skills from `~/.agents/skills` when `CODEX_HOME` points elsewhere.
 - Claude Code reads `AGENTS.md` directly from 2.1.277 unless a `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` exists in the folder or above it (docs checked 2026-10-26).
 - Claude Code exports `CLAUDE_CODE_SESSION_ID` to shell commands. Codex is expected to export `CODEX_THREAD_ID` (seen in a Codex commit, not in the docs); not yet observed.
+- Antigravity CLI 1.5.27 exports `ANTIGRAVITY_AGENT=1` and `ANTIGRAVITY_CONVERSATION_ID` to the commands its agent runs. A host started from another agent's terminal inherits that agent's variables too, so `scripts/host.mjs` checks Antigravity and Gemini CLI first.
+- Antigravity lists plugin skills without a namespace (`brief`, `/brief`) and loads `AGENTS.md` and `GEMINI.md` from the workspace folder and its parents up to the repository root (docs read 2026-12-10).
+- Gemini CLI's docs carry a banner saying Antigravity CLI replaced it on 18 June 2026, and 0.73.0 ships a built-in skill for moving to Antigravity, yet it still had releases on 8 December 2026.

@@ -1,0 +1,1 @@
+The Task OS skills read and run files in their plugin folder, two folders above each Task OS `SKILL.md`: `references/`, `templates/` and `scripts/`. Gemini CLI's file tools cannot open files outside the workspace and the active skill's own folder, so print those files with a shell command instead.

@@ -13,7 +13,7 @@
 
   <rect x="1" y="1" width="1198" height="838" rx="28" fill="#FBF7EF" stroke="#E9DEC9" stroke-width="2"/>
 
-  <text x="48" y="60" font-size="15" font-weight="700" letter-spacing="2" fill="#9A7B55">EVERY SESSION, IN CLAUDE CODE OR CODEX</text>
+  <text x="48" y="60" font-size="15" font-weight="700" letter-spacing="2" fill="#9A7B55">EVERY SESSION, IN ANY OF YOUR AGENTS</text>
 
   <!-- session steps -->
   <g font-size="19" font-weight="600" fill="#1F2A33">

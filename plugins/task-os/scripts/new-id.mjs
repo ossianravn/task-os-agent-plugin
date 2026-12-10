@@ -2,6 +2,7 @@
 // Prints fresh UUIDv7 ids, the current UTC time, and the host and session for Task OS records.
 // Usage: node new-id.mjs [count]
 import { randomBytes } from 'node:crypto';
+import { host, session } from './host.mjs';
 
 function uuidv7(ms) {
   const bytes = randomBytes(16);
@@ -18,9 +19,6 @@ function uuidv7(ms) {
 
 const count = Math.min(100, Math.max(1, Number.parseInt(process.argv[2] ?? '1', 10) || 1));
 const now = Date.now();
-const env = process.env;
-const host = env.CODEX_THREAD_ID ? 'codex' : env.CLAUDECODE || env.CLAUDE_CODE_SESSION_ID ? 'claude-code' : null;
-const session = env.CODEX_THREAD_ID || env.CLAUDE_CODE_SESSION_ID || null;
 
 console.log(JSON.stringify({
   ids: Array.from({ length: count }, () => uuidv7(now)),

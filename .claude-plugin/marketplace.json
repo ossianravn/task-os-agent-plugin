@@ -1,7 +1,7 @@
 {
   "name": "task-os",
   "owner": { "name": "ossianravn" },
-  "description": "Task OS: your assistant for projects and tasks, in Claude Code and Codex.",
+  "description": "Task OS: your assistant for projects and tasks, in Claude Code, Codex, Antigravity and Gemini CLI.",
   "plugins": [
     {
       "name": "task-os",

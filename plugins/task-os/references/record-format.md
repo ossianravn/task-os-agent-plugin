@@ -12,7 +12,7 @@ Run `node "<plugin>/scripts/new-id.mjs" <count>`, where `<plugin>` is the plugin
 
 - `id`: one fresh id per new file. An id is never reused, even after a file is deleted.
 - `created_at`, `updated_at`: `now`, in UTC. Show times to people in the workspace timezone from `.taskos/workspace.yaml`.
-- `recorded_by`: `{ person: <person in .taskos/local/profile.yaml>, host: <host>, session: <session> }`. When `host` is null, write the host you run in (`claude-code` or `codex`). When `session` is null, mint one id at your first write in the session and reuse it as the session for every later write.
+- `recorded_by`: `{ person: <person in .taskos/local/profile.yaml>, host: <host>, session: <session> }`. When `host` is null, write the host you run in (`claude-code`, `codex`, `antigravity` or `gemini-cli`). When `session` is null, mint one id at your first write in the session and reuse it as the session for every later write.
 - `workspace_id`: the `id` in `.taskos/workspace.yaml`.
 
 ## Common frontmatter
@@ -187,7 +187,7 @@ aliases: [KD]
 purpose: What the system is for in this work
 access: direct                   # direct | via_person | none
 routes:                          # direct only: one entry per host and way in
-  - host: claude-code            # claude-code | codex
+  - host: claude-code            # claude-code | codex | antigravity | gemini-cli
     via: connector               # connector (MCP server, plugin or connector) | on_screen
     tool: <name in the host>     # the MCP server or plugin; for on_screen, the screen tool, such as open-cu or a browser extension
     account: <the account, browser profile or device it signs in as>
