@@ -1,22 +1,25 @@
 {
   "name": "task-os",
-  "owner": { "name": "ossianravn" },
+  "owner": { "name": "Ossian Ravn Engmark", "url": "https://ossianravn.dev" },
   "description": "Task OS: your assistant for projects and tasks, in Claude Code, Codex, Antigravity and Gemini CLI.",
   "plugins": [
     {
       "name": "task-os",
       "source": "./plugins/task-os",
-      "description": "Core: adopt a folder as a project hub, brief, capture and hand off."
+      "description": "Core: adopt a folder as a project hub, brief, capture and hand off.",
+      "author": { "name": "Ossian Ravn Engmark", "url": "https://ossianravn.dev" }
     },
     {
       "name": "task-os-decide",
       "source": "./plugins/task-os-decide",
-      "description": "Rounds of questions that settle open choices and record each one as a decision."
+      "description": "Rounds of questions that settle open choices and record each one as a decision.",
+      "author": { "name": "Ossian Ravn Engmark", "url": "https://ossianravn.dev" }
     },
     {
       "name": "task-os-instructions",
       "source": "./plugins/task-os-instructions",
-      "description": "How to write the instructions agents follow in a Task OS hub."
+      "description": "How to write the instructions agents follow in a Task OS hub.",
+      "author": { "name": "Ossian Ravn Engmark", "url": "https://ossianravn.dev" }
     }
   ]
 }

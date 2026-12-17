@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/version-0.12.0-1f5f8b" alt="Version 0.12.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/version-0.12.1-1f5f8b" alt="Version 0.12.1"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@ Everything lives as plain files in the folder you already work from, so the assi
 
 ### What you need
 
-- One of these agents: Claude Code 2.1.277 or later, the Codex CLI, Antigravity (the app or its `agy` command), or Gemini CLI with Git. [COMPATIBILITY.md](COMPATIBILITY.md) lists the tested versions.
+- One of these agents: Claude Code 2.1.277 or later (in a terminal or in the Code tab of the Claude desktop app), the Codex CLI, Antigravity (the app or its `agy` command), or Gemini CLI with Git. [COMPATIBILITY.md](COMPATIBILITY.md) lists the tested versions.
 - Node.js 22.18 or later on your `PATH`. The skills run small bundled scripts to mint record ids and print the brief.
 - For working in apps and sites on screen: Windows 10/11 or macOS 14+, with [open-cu](#recommended-open-cu-for-apps-and-sites-on-screen).
 - For the live board: [Pele Board](#recommended-pele-board-for-a-live-board), on any system.
@@ -60,6 +60,12 @@ claude plugin marketplace add ossianravn/task-os-agent-plugin
 ```bash
 claude plugin install task-os@task-os
 ```
+
+### Claude desktop app
+
+The **Code** tab of the Claude desktop app is Claude Code, and its local sessions share Claude Code's plugins. Install Task OS with the two terminal commands above, then start a new local session in the Code tab. Task OS is now listed under **+** → **Plugins** → **Manage plugins**, and typing `/task-os:` lists the same six skills.
+
+If your terminal does not know `claude`, install [Claude Code](https://claude.com/claude-code) first. Cloud sessions and the Chat and Cowork tabs keep their own plugins and do not get Task OS this way.
 
 ### Codex
 
@@ -105,7 +111,7 @@ Gemini CLI reads `GEMINI.md` rather than `AGENTS.md`, so setup adds one line to 
 
 Open your agent in the folder you work from for one project: notes, saved mails and exports, or an existing repository.
 
-- In Claude Code, submit `/task-os:setup`.
+- In Claude Code or the Claude desktop app, submit `/task-os:setup`.
 - In Codex, type `$`, choose `task-os:setup`, and submit.
 - In Antigravity or Gemini CLI, submit `/setup`.
 
@@ -116,6 +122,7 @@ Open your agent in the folder you work from for one project: notes, saved mails 
 | Agent | Update | Remove |
 | --- | --- | --- |
 | Claude Code | `claude plugin marketplace update task-os`, then `claude plugin update task-os@task-os` | `claude plugin uninstall task-os@task-os` |
+| Claude desktop app | The Claude Code commands update it here too. Or open Task OS under **+** → **Plugins** → **Manage plugins** and click **Update** | The Claude Code command, or uninstall it under **Manage plugins** |
 | Codex | `codex plugin marketplace upgrade task-os` | `codex plugin remove task-os@task-os` |
 | Antigravity | Run the [install command](#antigravity) again; it replaces the installed copy | `agy plugin uninstall task-os` |
 | Gemini CLI | `git -C task-os-agent-plugin pull`, then `gemini extensions update task-os` | `gemini extensions uninstall task-os` |
@@ -711,7 +718,7 @@ claude plugin install task-os-decide@task-os
 claude plugin install task-os-instructions@task-os
 ```
 
-Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.12.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.2.
+Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.12.1, `task-os-decide` at 0.2.1 and `task-os-instructions` at 0.2.3.
 
 In Codex, run:
 
@@ -723,7 +730,7 @@ codex plugin add task-os-decide@task-os
 codex plugin add task-os-instructions@task-os
 ```
 
-Then start a new Codex session. `codex plugin list` should show `task-os` at 0.12.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.2; the upgrade updates the core by itself.
+Then start a new Codex session. `codex plugin list` should show `task-os` at 0.12.1, `task-os-decide` at 0.2.1 and `task-os-instructions` at 0.2.3; the upgrade updates the core by itself.
 
 Leave out the lines for a module you never had or no longer want.
 

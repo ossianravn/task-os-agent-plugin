@@ -2,6 +2,13 @@
 
 What changed in each version of Task OS, newest first, and what you need to do after updating. The version numbers are the core plugin's; a module's own version is named where it changed. The [README](https://github.com/ossianravn/task-os-agent-plugin#update-and-remove) has the update command for each agent.
 
+## 0.12.1 (2026-12-17)
+
+- **Task OS names its developer.** The plugin and its two modules now give Ossian Ravn Engmark and ossianravn.dev as their author, where an agent's plugin list shows one. `task-os-decide` is 0.2.1 and `task-os-instructions` is 0.2.3 for the same reason.
+- **The README covers the Claude desktop app.** Its Code tab shares Claude Code's plugins, so the same two commands install Task OS there, and the plugin's page in the app has an Update button.
+
+After updating: nothing to change.
+
 ## 0.12.0 (2026-12-17)
 
 - **Work with a colleague who has a Task OS project of their own.** Your assistants pass each other small files through a folder you both sync, such as a OneDrive or SharePoint folder: findings you share with their sources, a question for the other assistant, its answer, or a correction of something sent earlier.
