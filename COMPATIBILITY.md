@@ -115,8 +115,9 @@ The brief says when a newer core is published, and each version gets a changelog
 | Node | 24.19.0 | local checkout | `node .github/release-notes.mjs version` and `notes` | printed 0.11.0 and its changelog section |
 | Claude Code and Antigravity CLI | 2.1.348 and 1.5.29 | local checkout | `claude plugin validate` on the marketplace and the core; `agy plugin validate plugins/task-os --strict` | passed |
 | GitHub Actions | `ubuntu-latest`, `actions/checkout@v7` | the push of `7709cd1` to `main` | the Release workflow | tagged that commit `v0.11.0` and published the release with the changelog section as its notes, in 7 seconds |
+| Claude Code | 2.1.348 | GitHub at `a7747ea`, the author's own user-scope install | `claude plugin marketplace update task-os`, `claude plugin update task-os@task-os`, then `hub.mjs brief` from the plugin cache | core 0.9.0 → 0.11.0, with `update.mjs` in the cached copy; its brief asked GitHub, found 0.11.0 current and showed no notice |
 
-Not exercised for 0.11.0: the notice in a live session of any host, an install or update of 0.11.0 in any host, the check inside Codex's sandbox (`codex sandbox` did not return when run without a terminal), macOS, and a network that requires a proxy.
+Not exercised for 0.11.0: the notice in a live session of any host, an install or update of 0.11.0 in Codex, Antigravity or Gemini CLI, the check inside Codex's sandbox (`codex sandbox` did not return when run without a terminal), macOS, and a network that requires a proxy.
 
 Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Codex desktop app, WSL and macOS. open-cu, Pele Board and Agent Copywriting install from their own marketplaces, with the commands their READMEs document; their own compatibility records cover those installs, and this repo has not repeated them.
 
