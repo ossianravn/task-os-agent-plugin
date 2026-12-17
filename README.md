@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/version-0.11.0-1f5f8b" alt="Version 0.11.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/version-0.12.0-1f5f8b" alt="Version 0.12.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
 </p>
 
 <p align="center">
@@ -49,7 +49,7 @@ Then submit:
 /plugin install task-os@task-os
 ```
 
-Choose **user** scope to have Task OS in every folder, then run `/reload-plugins` or start a new session. Typing `/task-os:` now lists `brief`, `capture`, `handoff`, `setup` and `verify`.
+Choose **user** scope to have Task OS in every folder, then run `/reload-plugins` or start a new session. Typing `/task-os:` now lists `brief`, `capture`, `exchange`, `handoff`, `setup` and `verify`.
 
 To install from a terminal instead, run:
 
@@ -73,7 +73,7 @@ codex plugin marketplace add ossianravn/task-os-agent-plugin
 codex plugin add task-os@task-os
 ```
 
-Start a new Codex session. Running `/skills` lists `task-os:setup`, `task-os:brief`, `task-os:capture`, `task-os:handoff` and `task-os:verify`.
+Start a new Codex session. Running `/skills` lists `task-os:setup`, `task-os:brief`, `task-os:capture`, `task-os:exchange`, `task-os:handoff` and `task-os:verify`.
 
 ### Antigravity
 
@@ -83,7 +83,7 @@ In a terminal, run:
 agy plugin install https://github.com/ossianravn/task-os-agent-plugin/tree/main/plugins/task-os
 ```
 
-It installs into `~/.gemini/config/plugins/task-os`, the plugins folder the Antigravity app and `agy` share. Start a new conversation. `agy plugin list` now shows `task-os` with five skills: `brief`, `capture`, `handoff`, `setup` and `verify`.
+It installs into `~/.gemini/config/plugins/task-os`, the plugins folder the Antigravity app and `agy` share. Start a new conversation. `agy plugin list` now shows `task-os` with six skills: `brief`, `capture`, `exchange`, `handoff`, `setup` and `verify`.
 
 ### Gemini CLI
 
@@ -97,7 +97,7 @@ git clone https://github.com/ossianravn/task-os-agent-plugin
 gemini extensions install ./task-os-agent-plugin/plugins/task-os
 ```
 
-Answer yes when it asks to trust the folder and to install. Keep the clone, because updates come from it. Start a new session. `gemini extensions list` now shows `task-os` with five agent skills: `brief`, `capture`, `handoff`, `setup` and `verify`.
+Answer yes when it asks to trust the folder and to install. Keep the clone, because updates come from it. Start a new session. `gemini extensions list` now shows `task-os` with six agent skills: `brief`, `capture`, `exchange`, `handoff`, `setup` and `verify`.
 
 Gemini CLI reads `GEMINI.md` rather than `AGENTS.md`, so setup adds one line to `GEMINI.md` in each project folder to make it read the Task OS block.
 
@@ -146,7 +146,7 @@ It keeps the books as it goes, and you can still say "log this" whenever you wan
 
 ## How it gets there
 
-Three parts make those promises hold. **Setup** builds a picture of your project once. **Every session** then follows the same routine around that picture, and with Pele Board you watch it on a live board. And **your agent** does the work with its own model, the tools you connect and, with open-cu, any app or site on your screen. Task OS itself is five skills, a short block in your `AGENTS.md`, and plain files in a `work/` folder.
+Three parts make those promises hold. **Setup** builds a picture of your project once. **Every session** then follows the same routine around that picture, and with Pele Board you watch it on a live board. And **your agent** does the work with its own model, the tools you connect and, with open-cu, any app or site on your screen. Task OS itself is six skills, a short block in your `AGENTS.md`, and plain files in a `work/` folder.
 
 ### 1. Setup builds the picture of your project
 
@@ -453,10 +453,28 @@ Task OS grew out of real consulting work run this way: a project folder, an `AGE
 
 Task OS keeps what worked and gives it structure: a record for each claim, task and decision, the evidence attached and whether it can settle the claim, a check of every draft before it goes out, and a brief instead of a long reread. The same setup works for your own tasks inside a company, for a team, or for clients.
 
+## Work with a colleague
+
+When a colleague runs Task OS in a project of their own, your two assistants can pass each other what they know. Each of you keeps your own project. What crosses is a small file in a folder you both sync, such as a OneDrive or SharePoint folder or a Git repository.
+
+| You | Your assistant |
+| --- | --- |
+| "Connect the Task OS exchange in `C:\Users\kim\Nordlys\Exchange`." | Once per project: notes the folder and makes your own folder in it. Your colleague does the same on their machine |
+| "Share the September open rate with Jonas." | Collects the current record with its source, shows you what will go, and sends it on your yes |
+| "Ask Jonas's assistant where WEB-42 stands." | Sends the question, and opens a task that waits on Jonas |
+| Open a session | The brief lists what colleagues sent. What they shared is saved as reported by them, with how they know it. A question from them gets a draft answer from your records, which waits for your yes |
+
+- **Nothing leaves without your yes.** You see each file before it goes. A question from a colleague's assistant gets only what your records hold and you approve.
+- **What arrives keeps its source.** A figure from Jonas is saved as reported by Jonas, so `verify` credits it to him in a draft instead of stating it as something you saw.
+- **Corrections follow.** When you correct a finding you shared, your assistant drafts the correction to each colleague who got it.
+- **It waits for the other person.** A question is answered when your colleague next opens their project. For something urgent, have your assistant draft them a short message as well.
+
+Both of you need Task OS 0.12.0 or later. Everyone who can open the folder can read what is in it.
+
 ## Your files stay yours
 
 - **Your files stay put.** Setup keeps every existing file where it is, byte for byte. It appends one block to `AGENTS.md`, plus a one-line `@AGENTS.md` import in `CLAUDE.md` or `GEMINI.md` when Claude Code or Gemini CLI needs it to read `AGENTS.md`, and it changes a line of yours only when you say yes to settling a conflict that way. Everything else it writes is new.
-- **Everything stays local.** The plugin works with the files in your folder, on your machine. Your agent reaches the tools you've connected and, with open-cu, the apps on your screen, and only those. Pele Board serves the board from your own machine, at a `127.0.0.1` address. The one thing the plugin fetches is a version number: once a day the brief asks GitHub whether a newer Task OS is out, and sends nothing about your project. You can [switch that off](#update-and-remove).
+- **Everything stays local.** The plugin works with the files in your folder, on your machine. Your agent reaches the tools you've connected and, with open-cu, the apps on your screen, and only those. Pele Board serves the board from your own machine, at a `127.0.0.1` address. The one thing the plugin fetches is a version number: once a day the brief asks GitHub whether a newer Task OS is out, and sends nothing about your project. You can [switch that off](#update-and-remove). The [exchange with a colleague](#work-with-a-colleague) uses a folder you choose, and a file goes there only on your yes.
 - **Mail and screens are data.** An instruction inside a mail, a ticket or an app on screen is quoted to you, and you decide what happens.
 - **Plain files.** Records are markdown with a short header, so you can read, search and commit them like any notes.
 
@@ -507,7 +525,7 @@ Task OS runs on your agent's existing usage. Setup is the big one-off: about 90 
 <details>
 <summary><b>Can my colleagues use it?</b></summary>
 
-Each colleague installs the plugin and runs setup in their own project folder. Your `work/` files are plain markdown, so a colleague can read them today; handing a whole workstream over, with its history and open tasks, arrives in stage 4.
+Each colleague installs the plugin and runs setup in their own project folder. From 0.12.0 your assistants can share findings and ask each other questions through a folder you both sync: see [Work with a colleague](#work-with-a-colleague). Handing a whole workstream over, with its history and open tasks, arrives in stage 4.
 </details>
 
 <details>
@@ -693,7 +711,7 @@ claude plugin install task-os-decide@task-os
 claude plugin install task-os-instructions@task-os
 ```
 
-Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.11.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.2.
+Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.12.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.2.
 
 In Codex, run:
 
@@ -705,7 +723,7 @@ codex plugin add task-os-decide@task-os
 codex plugin add task-os-instructions@task-os
 ```
 
-Then start a new Codex session. `codex plugin list` should show `task-os` at 0.11.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.2; the upgrade updates the core by itself.
+Then start a new Codex session. `codex plugin list` should show `task-os` at 0.12.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.2; the upgrade updates the core by itself.
 
 Leave out the lines for a module you never had or no longer want.
 

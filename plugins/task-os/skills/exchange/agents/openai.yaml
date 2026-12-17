@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task OS exchange"
+  short_description: "Share with a colleague's project, or ask their assistant"
+  default_prompt: "Take in what my colleagues sent through the Task OS exchange."

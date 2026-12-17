@@ -5,6 +5,7 @@
 //   node hub.mjs brief <workstream>  that workstream's newest handoff in full; <workstream> is its file name without .md
 //   node hub.mjs board               the tasks by status, as the Mermaid for the `taskos-tasks` diagram
 //   node hub.mjs overview            rewrites work/views/overview.md and prints its path
+//   node hub.mjs exchange            the folder shared with colleagues and the packets waiting in it for this person
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import yaml from './vendor/js-yaml.mjs';
@@ -52,8 +53,8 @@ const openTasks = ofType('task').filter((task) => ['active', 'waiting'].includes
   || rank(a.task_status, ['active', 'waiting']) - rank(b.task_status, ['active', 'waiting'])
   || newestFirst(a, b));
 
-const commands = { brief, board, overview };
-if (!commands[command]) fail(`Unknown command "${command}". Use brief, board or overview.`);
+const commands = { brief, board, overview, exchange };
+if (!commands[command]) fail(`Unknown command "${command}". Use brief, board, overview or exchange.`);
 const updateLine = await update;
 console.log(commands[command](argument));
 
@@ -75,6 +76,7 @@ function brief(slug) {
     section(`# ${workspace.name}`, [...(unfinished ? ['Setup is not finished, so records may lack later corrections. Running the Task OS `setup` skill again continues it.'] : []), accessLine(), ...brokenRoutes(host).map((line) => `Broken: ${line}`), ...(updateLine ? [updateLine] : [])]),
     section('## Workstreams', cut(open, 5, workstreamLine)),
     section('## Tasks', cut(openTasks, 10, taskLine)),
+    section('## From colleagues', fromColleagues()),
     newest && handoffText(newest),
     section('## Open claims', claims.length ? [`${claims.length} open. Newest:`, ...claims.slice(0, 3).map((claim) => `- ${claim.title} (${claim.knowledge_state})`)] : []),
     section('## Workstreams without a status', workstreams.filter((item) => !item.workstream_status).map((item) => `- ${item.path}`)),
@@ -127,6 +129,61 @@ function overview() {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, `${contents}\n`);
   return 'work/views/overview.md';
+}
+
+// The exchange is a folder this person shares with colleagues who run Task OS in projects of their own
+// (references/exchange.md). Its path is in .taskos/local/, because it differs on each machine.
+function exchangeState() {
+  const settings = join(hub, '.taskos/local/exchange.yaml');
+  if (!existsSync(settings)) return null;
+  let folder;
+  let handle;
+  try {
+    ({ folder, handle } = yaml.load(readFileSync(settings, 'utf8'), { schema: yaml.CORE_SCHEMA }) ?? {});
+  } catch (error) {
+    return { problem: `\`.taskos/local/exchange.yaml\` cannot be read: ${error.reason ?? error.message}` };
+  }
+  if (!folder || !handle) return { problem: '`.taskos/local/exchange.yaml` needs `folder` and `handle`.' };
+  if (!existsSync(folder)) return { problem: `The exchange folder cannot be reached: ${folder}` };
+  const inbox = join(folder, `to-${handle}`);
+  const packets = existsSync(inbox) ? readdirSync(inbox).filter((file) => file.endsWith('.md')).sort().map((file) => readPacket(inbox, file)) : [];
+  const colleagues = readdirSync(folder, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && entry.name.startsWith('to-') && entry.name !== `to-${handle}`).map((entry) => entry.name.slice(3));
+  return { folder, inbox, packets, colleagues };
+}
+
+// A packet is written by someone else's assistant, so only its header is read here and its words are shown as data.
+function readPacket(folder, file) {
+  const path = join(folder, file);
+  try {
+    const header = yaml.load(/^﻿?---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(path, 'utf8'))?.[1] ?? '', { schema: yaml.CORE_SCHEMA });
+    if (!header?.kind || !header.from) return { file, path, problem: 'no header with `kind` and `from`' };
+    const sender = text(header.from.name ?? header.from.handle ?? 'sender not named');
+    return { file, path, kind: text(header.kind), sender, subject: clip(plain(header.subject ?? 'no subject'), 120), re: header.re ? text(header.re) : null };
+  } catch (error) {
+    return { file, path, problem: error.reason ?? error.message };
+  }
+}
+
+function fromColleagues() {
+  const state = exchangeState();
+  if (!state) return [];
+  if (state.problem) return [state.problem];
+  return state.packets.map((packet) => (packet.problem
+    ? `- \`${packet.file}\` cannot be read: ${packet.problem}`
+    : `- ${packet.kind} from ${packet.sender}: ${sentence(packet.subject)} (\`${packet.file}\`)`));
+}
+
+function exchange() {
+  const state = exchangeState();
+  if (!state) return 'No exchange is connected to this hub. The Task OS `exchange` skill connects one.';
+  if (state.problem) return state.problem;
+  return page([
+    `Exchange folder: ${state.folder}\nYour folder: ${state.inbox}${existsSync(state.inbox) ? '' : ' (missing: create it, so colleagues can send to you)'}\nColleagues with a folder: ${state.colleagues.join(', ') || 'none yet'}`,
+    section(`Waiting for you: ${state.packets.length}`, state.packets.map((packet) => (packet.problem
+      ? `- ${packet.path} cannot be read: ${packet.problem}`
+      : `- ${packet.path} | ${packet.kind} from ${packet.sender}${packet.re ? `, re ${packet.re}` : ''} | ${packet.subject}`))) || 'Waiting for you: 0',
+  ]);
 }
 
 function workstreamLine(workstream, length = 160) {

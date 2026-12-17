@@ -119,6 +119,21 @@ The brief says when a newer core is published, and each version gets a changelog
 
 Not exercised for 0.11.0: the notice in a live session of any host, an install or update of 0.11.0 in Codex, Antigravity or Gemini CLI, the check inside Codex's sandbox (`codex sandbox` did not return when run without a terminal), macOS, and a network that requires a proxy.
 
+### Core 0.12.0: the exchange between colleagues, 2026-12-17
+
+A sixth core skill, `exchange`, passes packets between two people's hubs through a folder both sync ([decision 019](docs/decisions/019-exchange-between-colleagues.md)). `hub.mjs` gained an `exchange` command and a "From colleagues" section in the brief; `brief` and `capture` each gained one line. The managed block stays `v0.5`. All on Windows 11 Pro (10.0.26300), Node 24.19.0.
+
+| Host | Version | Source | Check | Outcome |
+| --- | --- | --- | --- | --- |
+| Node | 24.19.0 | local checkout, two generated hubs and a shared folder | `hub.mjs exchange` and `brief`: not connected, connected and empty, a packet waiting, a file that is not a packet, a subject holding an instruction and markup, a folder that cannot be reached | each case printed what it should; the broken file is listed as unreadable, the subject is shown as text with its angle brackets replaced, and an unreachable folder is one line in the brief |
+| Claude Code | 2.1.348 | subagents with no context, each given one hub, the skills and a user message, carrying the steps out for real | run 1, the first hub: share a figure and ask a question. Run 2, the colleague's hub, not yet connected: connect, take both in, answer. Run 3, the first hub in a new session: `brief`, then a correction of the shared figure through `capture` | the round trip worked. Run 1 shared the current record and not the one it superseded, and set the task to waiting. Run 2 wrote the shared figure as a `reported` finding with `source_settles: no` and the sender's record id, answered from its one record, added what the user said as `user_stated`, and listed the ship date under "Not in my records". Run 3 took the answer in from the brief, updated the waiting task, and `capture` sent a correction packet to the colleague, whose hub holds a record citing the replaced id |
+| Claude Code | 2.1.348 | the same three runs | where each run had to guess | 9, 9 and 10 places. The skill and the format were revised after each run for those about the exchange: one packet per kind, no `verify` on a question, a `correction` or a `user_stated` statement arriving as a finding, the two rules named, the order of taking in and sending, a change the user makes to a draft, and one's own folder missing |
+| Claude Code and Antigravity CLI | 2.1.348 and 1.5.29 | local checkout | `claude plugin validate` on the marketplace and the core; `agy plugin validate plugins/task-os --strict` | passed, with six skills; the new description is 191 characters |
+
+The runs also met four gaps outside the exchange, left as they are: `capture` adds a "Correct … where it went out" task even when the correction is sent in the same reply; the record format gives no `system` or `locator` for a phone call; `user_stated` and `reported` tie when the user passes on what someone said; and a title longer than 50 characters has no stated way to become a slug.
+
+Not exercised for 0.12.0: a colleague's hub taking in a correction packet, a real synced folder (OneDrive, SharePoint, Git) and two machines, Codex, Antigravity and Gemini CLI running the skill, and an install of 0.12.0 in any host.
+
 Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Codex desktop app, WSL and macOS. open-cu, Pele Board and Agent Copywriting install from their own marketplaces, with the commands their READMEs document; their own compatibility records cover those installs, and this repo has not repeated them.
 
 ## Host behaviour observed

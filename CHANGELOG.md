@@ -2,6 +2,15 @@
 
 What changed in each version of Task OS, newest first, and what you need to do after updating. The version numbers are the core plugin's; a module's own version is named where it changed. The [README](https://github.com/ossianravn/task-os-agent-plugin#update-and-remove) has the update command for each agent.
 
+## 0.12.0 (2026-12-17)
+
+- **Work with a colleague who has a Task OS project of their own.** Your assistants pass each other small files through a folder you both sync, such as a OneDrive or SharePoint folder: findings you share with their sources, a question for the other assistant, its answer, or a correction of something sent earlier.
+- **Nothing leaves without your yes.** You see each file before it goes, and a question from a colleague gets only what your records hold and you approve.
+- **What arrives keeps its source.** A colleague's finding is saved as reported by them, with how they know it, and the brief lists what is waiting from colleagues.
+- **Corrections follow.** When you correct a finding you shared, your assistant drafts the correction to each colleague who got it.
+
+After updating: nothing to change. To start, tell your assistant "Connect the Task OS exchange in" followed by the folder you share. Your colleague needs 0.12.0 or later too.
+
 ## 0.11.0 (2026-12-17)
 
 - **The brief tells you when a newer Task OS is out.** Once a day, the first brief in a project asks GitHub which version is current. When yours is older, the brief shows one line with the update command for your agent and a link to what changed. Nothing is installed for you.
