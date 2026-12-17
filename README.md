@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="#a-day-with-task-os">A day with Task OS</a> · <a href="#how-it-gets-there">How it gets there</a> · <a href="#see-it-work">See it work</a> · <a href="#install">Install</a> · <a href="#questions-you-might-have">Questions</a> · <a href="#status">Status</a>
+  <a href="#install">Install</a> · <a href="#update-and-remove">Update and remove</a> · <a href="#a-day-with-task-os">A day with Task OS</a> · <a href="#how-it-gets-there">How it gets there</a> · <a href="#see-it-work">See it work</a> · <a href="#questions-you-might-have">Questions</a> · <a href="#status">Status</a>
 </p>
 
 ---
@@ -22,6 +22,113 @@
 Task OS turns your coding agent (Claude Code, Codex, Antigravity or Gemini CLI) into an assistant for one project: your part of a team's work inside a company, a client assignment, or a job that comes back every quarter. You give it tasks in plain words. It does the legwork, drafts what goes out for you to send, and keeps the books on its own: what's open, who's waiting on whom, what was decided, and what every number rests on.
 
 Everything lives as plain files in the folder you already work from, so the assistant you open tomorrow, in any of those agents, knows what today's did. Three companion plugins take it further: [open-cu](https://github.com/ossianravn/open-computer-use) lets it work in any app or site on your screen, [Pele Board](https://github.com/ossianravn/pele-agent-plugin) keeps your tasks on a live board in your browser, and [Agent Copywriting](https://github.com/ossianravn/agent-copywriting) writes what goes out for the person who will read it.
+
+## Install
+
+### What you need
+
+- One of these agents: Claude Code 2.1.277 or later, the Codex CLI, Antigravity (the app or its `agy` command), or Gemini CLI with Git. [COMPATIBILITY.md](COMPATIBILITY.md) lists the tested versions.
+- Node.js 22.18 or later on your `PATH`. The skills run small bundled scripts to mint record ids and print the brief.
+- For working in apps and sites on screen: Windows 10/11 or macOS 14+, with [open-cu](#recommended-open-cu-for-apps-and-sites-on-screen).
+- For the live board: [Pele Board](#recommended-pele-board-for-a-live-board), on any system.
+- For drafts written for their reader: [Agent Copywriting](#recommended-agent-copywriting-for-what-goes-out-to-people), on any system.
+- The three companions install in Claude Code, Codex and Antigravity. None is packaged for Gemini CLI yet.
+- That is all. Task OS runs on the files in your folder.
+
+### Claude Code
+
+Inside Claude Code, submit:
+
+```text
+/plugin marketplace add ossianravn/task-os-agent-plugin
+```
+
+Then submit:
+
+```text
+/plugin install task-os@task-os
+```
+
+Choose **user** scope to have Task OS in every folder, then run `/reload-plugins` or start a new session. Typing `/task-os:` now lists `brief`, `capture`, `handoff`, `setup` and `verify`.
+
+To install from a terminal instead, run:
+
+```bash
+claude plugin marketplace add ossianravn/task-os-agent-plugin
+```
+
+```bash
+claude plugin install task-os@task-os
+```
+
+### Codex
+
+In a terminal, run:
+
+```bash
+codex plugin marketplace add ossianravn/task-os-agent-plugin
+```
+
+```bash
+codex plugin add task-os@task-os
+```
+
+Start a new Codex session. Running `/skills` lists `task-os:setup`, `task-os:brief`, `task-os:capture`, `task-os:handoff` and `task-os:verify`.
+
+### Antigravity
+
+In a terminal, run:
+
+```bash
+agy plugin install https://github.com/ossianravn/task-os-agent-plugin/tree/main/plugins/task-os
+```
+
+It installs into `~/.gemini/config/plugins/task-os`, the plugins folder the Antigravity app and `agy` share. Start a new conversation. `agy plugin list` now shows `task-os` with five skills: `brief`, `capture`, `handoff`, `setup` and `verify`.
+
+### Gemini CLI
+
+Gemini CLI installs an extension only from the root of a repository, and Task OS keeps each plugin in a folder of its own, so install it from a clone. In a terminal, run:
+
+```bash
+git clone https://github.com/ossianravn/task-os-agent-plugin
+```
+
+```bash
+gemini extensions install ./task-os-agent-plugin/plugins/task-os
+```
+
+Answer yes when it asks to trust the folder and to install. Keep the clone, because updates come from it. Start a new session. `gemini extensions list` now shows `task-os` with five agent skills: `brief`, `capture`, `handoff`, `setup` and `verify`.
+
+Gemini CLI reads `GEMINI.md` rather than `AGENTS.md`, so setup adds one line to `GEMINI.md` in each project folder to make it read the Task OS block.
+
+### Run setup
+
+Open your agent in the folder you work from for one project: notes, saved mails and exports, or an existing repository.
+
+- In Claude Code, submit `/task-os:setup`.
+- In Codex, type `$`, choose `task-os:setup`, and submit.
+- In Antigravity or Gemini CLI, submit `/setup`.
+
+[Setup builds the picture of your project](#1-setup-builds-the-picture-of-your-project) walks through what happens next.
+
+## Update and remove
+
+| Agent | Update | Remove |
+| --- | --- | --- |
+| Claude Code | `claude plugin marketplace update task-os`, then `claude plugin update task-os@task-os` | `claude plugin uninstall task-os@task-os` |
+| Codex | `codex plugin marketplace upgrade task-os` | `codex plugin remove task-os@task-os` |
+| Antigravity | Run the [install command](#antigravity) again; it replaces the installed copy | `agy plugin uninstall task-os` |
+| Gemini CLI | `git -C task-os-agent-plugin pull`, then `gemini extensions update task-os` | `gemini extensions uninstall task-os` |
+
+**The brief tells you when to update.** From 0.11.0, once a day the first brief in a project asks GitHub which version is current. When yours is older, the brief shows one line with the command for your agent and a link to what changed. It installs nothing. The request downloads one public file and sends nothing about your project. To switch it off for a project, add `update_check: false` to `.taskos/workspace.yaml`; to switch it off on a whole machine, set the environment variable `TASKOS_UPDATE_CHECK=0`.
+
+[CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/ossianravn/task-os-agent-plugin/releases) say what changed in each version and what to do after updating.
+
+In Claude Code you can have updates installed for you instead: open `/plugin`, go to Marketplaces, choose `task-os` and turn on auto-update.
+
+Removing the plugin leaves your folders and records as they are. open-cu, Pele Board and Agent Copywriting update and uninstall through their own marketplaces, as their READMEs show; in Antigravity, run their install command again to update them.
+
+Coming from 0.9.0 or earlier? [Coming from an older version](#coming-from-an-older-version) lists the one-time steps.
 
 ## A day with Task OS
 
@@ -346,190 +453,6 @@ Task OS grew out of real consulting work run this way: a project folder, an `AGE
 
 Task OS keeps what worked and gives it structure: a record for each claim, task and decision, the evidence attached and whether it can settle the claim, a check of every draft before it goes out, and a brief instead of a long reread. The same setup works for your own tasks inside a company, for a team, or for clients.
 
-## Install
-
-### What you need
-
-- One of these agents: Claude Code 2.1.277 or later, the Codex CLI, Antigravity (the app or its `agy` command), or Gemini CLI with Git. [COMPATIBILITY.md](COMPATIBILITY.md) lists the tested versions.
-- Node.js 22.18 or later on your `PATH`. The skills run small bundled scripts to mint record ids and print the brief.
-- For working in apps and sites on screen: Windows 10/11 or macOS 14+, with [open-cu](#recommended-open-cu-for-apps-and-sites-on-screen).
-- For the live board: [Pele Board](#recommended-pele-board-for-a-live-board), on any system.
-- For drafts written for their reader: [Agent Copywriting](#recommended-agent-copywriting-for-what-goes-out-to-people), on any system.
-- The three companions install in Claude Code, Codex and Antigravity. None is packaged for Gemini CLI yet.
-- That is all. Task OS runs on the files in your folder.
-
-### Claude Code
-
-Inside Claude Code, submit:
-
-```text
-/plugin marketplace add ossianravn/task-os-agent-plugin
-```
-
-Then submit:
-
-```text
-/plugin install task-os@task-os
-```
-
-Choose **user** scope to have Task OS in every folder, then run `/reload-plugins` or start a new session. Typing `/task-os:` now lists `brief`, `capture`, `handoff`, `setup` and `verify`.
-
-To install from a terminal instead, run:
-
-```bash
-claude plugin marketplace add ossianravn/task-os-agent-plugin
-```
-
-```bash
-claude plugin install task-os@task-os
-```
-
-### Codex
-
-In a terminal, run:
-
-```bash
-codex plugin marketplace add ossianravn/task-os-agent-plugin
-```
-
-```bash
-codex plugin add task-os@task-os
-```
-
-Start a new Codex session. Running `/skills` lists `task-os:setup`, `task-os:brief`, `task-os:capture`, `task-os:handoff` and `task-os:verify`.
-
-### Antigravity
-
-In a terminal, run:
-
-```bash
-agy plugin install https://github.com/ossianravn/task-os-agent-plugin/tree/main/plugins/task-os
-```
-
-It installs into `~/.gemini/config/plugins/task-os`, the plugins folder the Antigravity app and `agy` share. Start a new conversation. `agy plugin list` now shows `task-os` with five skills: `brief`, `capture`, `handoff`, `setup` and `verify`.
-
-### Gemini CLI
-
-Gemini CLI installs an extension only from the root of a repository, and Task OS keeps each plugin in a folder of its own, so install it from a clone. In a terminal, run:
-
-```bash
-git clone https://github.com/ossianravn/task-os-agent-plugin
-```
-
-```bash
-gemini extensions install ./task-os-agent-plugin/plugins/task-os
-```
-
-Answer yes when it asks to trust the folder and to install. Keep the clone, because updates come from it. Start a new session. `gemini extensions list` now shows `task-os` with five agent skills: `brief`, `capture`, `handoff`, `setup` and `verify`.
-
-Gemini CLI reads `GEMINI.md` rather than `AGENTS.md`, so setup adds one line to `GEMINI.md` in each project folder to make it read the Task OS block.
-
-### Recommended: open-cu, for apps and sites on screen
-
-[open-cu](https://github.com/ossianravn/open-computer-use) lets your agent work in any app or site you can open, for every system without a connector. It runs on Windows 10/11 and macOS 14+, and installs from its own marketplace.
-
-In Claude Code, submit one after the other:
-
-```text
-/plugin marketplace add ossianravn/open-computer-use
-```
-
-```text
-/plugin install open-cu@open-cu
-```
-
-In Codex, run:
-
-```bash
-codex plugin marketplace add ossianravn/open-computer-use
-```
-
-```bash
-codex plugin add open-cu@open-cu
-```
-
-In Antigravity, run:
-
-```bash
-agy plugin install https://github.com/ossianravn/open-computer-use
-```
-
-Start a new session afterwards. On macOS, give your agent app **Accessibility** and **Screen & System Audio Recording** permission, as open-cu's [macOS permissions](https://github.com/ossianravn/open-computer-use#macos-permissions) section shows. Its README also covers the Claude and Codex desktop apps, and the safety settings.
-
-### Recommended: Pele Board, for a live board
-
-[Pele Board](https://github.com/ossianravn/pele-agent-plugin) shows your tasks and where you stopped on a live page in your browser, and updates it as the work moves. It runs on any system with Node.js 20 or later, and installs from its own marketplace.
-
-In Claude Code, submit one after the other:
-
-```text
-/plugin marketplace add ossianravn/pele-agent-plugin
-```
-
-```text
-/plugin install pele-board@pele-board
-```
-
-In Codex, run:
-
-```bash
-codex plugin marketplace add ossianravn/pele-agent-plugin
-```
-
-```bash
-codex plugin add pele-board@pele-board
-```
-
-In Antigravity, run:
-
-```bash
-agy plugin install https://github.com/ossianravn/pele-agent-plugin
-```
-
-Restart Claude Code, or start a new session in Codex or Antigravity. The board opens in your browser the first time your agent draws on it.
-
-### Recommended: Agent Copywriting, for what goes out to people
-
-[Agent Copywriting](https://github.com/ossianravn/agent-copywriting) has your agent write mails, summaries and announcements for the person who will read them, in any language, and has a second agent read each longer draft with nothing but the page before you see it. It runs on any system, and installs from its own marketplace.
-
-In Claude Code, submit one after the other:
-
-```text
-/plugin marketplace add ossianravn/agent-copywriting
-```
-
-```text
-/plugin install agent-copywriting@agent-copywriting
-```
-
-In Codex, run:
-
-```bash
-codex plugin marketplace add ossianravn/agent-copywriting
-```
-
-```bash
-codex plugin add agent-copywriting@agent-copywriting
-```
-
-In Antigravity, run:
-
-```bash
-agy plugin install https://github.com/ossianravn/agent-copywriting
-```
-
-Start a new session afterwards. Your agent then writes each draft with it before `verify` checks the figures.
-
-### Run setup
-
-Open your agent in the folder you work from for one project: notes, saved mails and exports, or an existing repository.
-
-- In Claude Code, submit `/task-os:setup`.
-- In Codex, type `$`, choose `task-os:setup`, and submit.
-- In Antigravity or Gemini CLI, submit `/setup`.
-
-[Setup builds the picture of your project](#1-setup-builds-the-picture-of-your-project) walks through what happens next.
-
 ## Your files stay yours
 
 - **Your files stay put.** Setup keeps every existing file where it is, byte for byte. It appends one block to `AGENTS.md`, plus a one-line `@AGENTS.md` import in `CLAUDE.md` or `GEMINI.md` when Claude Code or Gemini CLI needs it to read `AGENTS.md`, and it changes a line of yours only when you say yes to settling a conflict that way. Everything else it writes is new.
@@ -631,6 +554,102 @@ Three companion plugins are projects of their own, each with its own marketplace
 
 Task OS works without them, and uses each one as soon as it's installed.
 
+### Recommended: open-cu, for apps and sites on screen
+
+[open-cu](https://github.com/ossianravn/open-computer-use) lets your agent work in any app or site you can open, for every system without a connector. It runs on Windows 10/11 and macOS 14+, and installs from its own marketplace.
+
+In Claude Code, submit one after the other:
+
+```text
+/plugin marketplace add ossianravn/open-computer-use
+```
+
+```text
+/plugin install open-cu@open-cu
+```
+
+In Codex, run:
+
+```bash
+codex plugin marketplace add ossianravn/open-computer-use
+```
+
+```bash
+codex plugin add open-cu@open-cu
+```
+
+In Antigravity, run:
+
+```bash
+agy plugin install https://github.com/ossianravn/open-computer-use
+```
+
+Start a new session afterwards. On macOS, give your agent app **Accessibility** and **Screen & System Audio Recording** permission, as open-cu's [macOS permissions](https://github.com/ossianravn/open-computer-use#macos-permissions) section shows. Its README also covers the Claude and Codex desktop apps, and the safety settings.
+
+### Recommended: Pele Board, for a live board
+
+[Pele Board](https://github.com/ossianravn/pele-agent-plugin) shows your tasks and where you stopped on a live page in your browser, and updates it as the work moves. It runs on any system with Node.js 20 or later, and installs from its own marketplace.
+
+In Claude Code, submit one after the other:
+
+```text
+/plugin marketplace add ossianravn/pele-agent-plugin
+```
+
+```text
+/plugin install pele-board@pele-board
+```
+
+In Codex, run:
+
+```bash
+codex plugin marketplace add ossianravn/pele-agent-plugin
+```
+
+```bash
+codex plugin add pele-board@pele-board
+```
+
+In Antigravity, run:
+
+```bash
+agy plugin install https://github.com/ossianravn/pele-agent-plugin
+```
+
+Restart Claude Code, or start a new session in Codex or Antigravity. The board opens in your browser the first time your agent draws on it.
+
+### Recommended: Agent Copywriting, for what goes out to people
+
+[Agent Copywriting](https://github.com/ossianravn/agent-copywriting) has your agent write mails, summaries and announcements for the person who will read them, in any language, and has a second agent read each longer draft with nothing but the page before you see it. It runs on any system, and installs from its own marketplace.
+
+In Claude Code, submit one after the other:
+
+```text
+/plugin marketplace add ossianravn/agent-copywriting
+```
+
+```text
+/plugin install agent-copywriting@agent-copywriting
+```
+
+In Codex, run:
+
+```bash
+codex plugin marketplace add ossianravn/agent-copywriting
+```
+
+```bash
+codex plugin add agent-copywriting@agent-copywriting
+```
+
+In Antigravity, run:
+
+```bash
+agy plugin install https://github.com/ossianravn/agent-copywriting
+```
+
+Start a new session afterwards. Your agent then writes each draft with it before `verify` checks the figures.
+
 ## Status
 
 Task OS is built in stages, each tested against the [fixtures](fixtures/) before the next starts. The full plan is in [SPEC.md](SPEC.md).
@@ -651,22 +670,7 @@ Known limits in stage 1, beyond those under [How it gets there](#how-it-gets-the
 
 [COMPATIBILITY.md](COMPATIBILITY.md) has the details.
 
-## Update and remove
-
-| Agent | Update | Remove |
-| --- | --- | --- |
-| Claude Code | `claude plugin marketplace update task-os`, then `claude plugin update task-os@task-os` | `claude plugin uninstall task-os@task-os` |
-| Codex | `codex plugin marketplace upgrade task-os` | `codex plugin remove task-os@task-os` |
-| Antigravity | Run the [install command](#antigravity) again; it replaces the installed copy | `agy plugin uninstall task-os` |
-| Gemini CLI | `git -C task-os-agent-plugin pull`, then `gemini extensions update task-os` | `gemini extensions uninstall task-os` |
-
-**The brief tells you when to update.** From 0.11.0, once a day the first brief in a project asks GitHub which version is current. When yours is older, the brief shows one line with the command for your agent and a link to what changed. It installs nothing. The request downloads one public file and sends nothing about your project. To switch it off for a project, add `update_check: false` to `.taskos/workspace.yaml`; to switch it off on a whole machine, set the environment variable `TASKOS_UPDATE_CHECK=0`.
-
-[CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/ossianravn/task-os-agent-plugin/releases) say what changed in each version and what to do after updating.
-
-In Claude Code you can have updates installed for you instead: open `/plugin`, go to Marketplaces, choose `task-os` and turn on auto-update.
-
-Removing the plugin leaves your folders and records as they are. open-cu, Pele Board and Agent Copywriting update and uninstall through their own marketplaces, as their READMEs show; in Antigravity, run their install command again to update them.
+## Coming from an older version
 
 After an update to 0.9.0, the first brief in each project asks your agent to give every workstream a status: active, waiting, parked or done. Your files need no other change.
 
