@@ -11,7 +11,7 @@ Give the user, and yourself, the state of the project from its local records, in
 2. Repair what it lists at the end, then run it again:
    - **Unreadable records**: correct the YAML in the file's frontmatter, and leave its words as they are.
    - **Workstreams without a status**: set `workstream_status` from the workstream's `state` and `next_action`, as [the record format](../../references/record-format.md) defines it, and leave `updated_at` as it is.
-3. Reply with the brief as printed. Open no other record for it, and call no integration or tool that reaches outside the folder.
+3. Reply with the brief as printed. Open no other record for it, and call no integration or tool that reaches outside the folder. A line starting `Update:` means a newer Task OS is published: keep it in the reply, and run its commands only when the user asks you to.
 4. When the user names another workstream to work on, run `node "<plugin>/scripts/hub.mjs" brief <name>`, with the name the brief shows in backquotes after the workstream's title, and show the handoff it prints.
 5. When the Pele Board's `show_diagram` tool is available, draw the project board as [the project board reference](../../references/project-board.md) says, and end the brief with one line giving the board's address.
 

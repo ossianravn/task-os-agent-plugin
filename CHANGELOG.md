@@ -1,0 +1,63 @@
+# Changelog
+
+What changed in each version of Task OS, newest first, and what you need to do after updating. The version numbers are the core plugin's; a module's own version is named where it changed. The [README](https://github.com/ossianravn/task-os-agent-plugin#update-and-remove) has the update command for each agent.
+
+## 0.11.0 (2026-12-17)
+
+- **The brief tells you when a newer Task OS is out.** Once a day, the first brief in a project asks GitHub which version is current. When yours is older, the brief shows one line with the update command for your agent and a link to what changed. Nothing is installed for you.
+- **The request says nothing about your project.** It downloads one public file and sends no name, path or record. To switch it off for a project, add `update_check: false` to `.taskos/workspace.yaml`. To switch it off on a whole machine, set the environment variable `TASKOS_UPDATE_CHECK=0`.
+- **Each version now has a changelog entry and a GitHub release**, starting with this one.
+
+After updating: nothing to change. This is the last update you have to hear about some other way.
+
+## 0.10.0 (2026-12-10)
+
+- **Task OS runs in Antigravity and Gemini CLI**, beside Claude Code and Codex. A project set up in one agent opens in the others, and records say which agent wrote them.
+- In Gemini CLI, setup adds the line `@AGENTS.md` to `GEMINI.md`, because Gemini CLI does not read `AGENTS.md` by itself.
+- `task-os-instructions` 0.2.2 covers the two new agents.
+
+After updating: to open a project you set up earlier from Gemini CLI, add a `GEMINI.md` holding the line `@AGENTS.md` to the project folder, or run setup again. The other agents need no change.
+
+## 0.9.0 (2026-12-03)
+
+- **The brief is printed by a script** instead of the agent opening every record, so it stays fast in a project with hundreds of records. It also lists records it cannot read.
+- **Workstreams have a status**: active, waiting, parked or done. The brief shows active ones first, and tasks due within a week first.
+- **Setup can run over several sessions.** `work/adoption.md` lists each part of your old files and whether it was moved, kept or left out.
+- Limits on what your agent may do go in `AGENTS.md` and are in place before setup reads a long log.
+- `task-os-instructions` 0.2.1.
+
+After updating: the first brief in each project asks your agent to give every workstream a status. Your files need no other change.
+
+## 0.8.0 (2026-12-03)
+
+- **The handoff carries more of the working state**: what is running and on which branch, each check and its result, what was changed but not checked and who can check it, and lessons about what worked or failed.
+- What still holds from the previous handoff is carried over, so an unchecked item stays in view.
+- The brief shows the title of each decision and lesson a handoff cites.
+
+After updating: nothing to change.
+
+## 0.7.0 (2026-12-01)
+
+- **The two optional modules were rewritten under new names**: `task-os-grill` became `task-os-decide`, and `task-os-writing` became `task-os-instructions`. Both are at 0.2.0.
+- **Agent Copywriting is a third companion.** With it installed, your agent writes its drafts for the person who will read them before `verify` checks them.
+
+After updating: a module under its old name stops loading. Remove it and install the new one, as [If you installed Task OS before 0.7.0](https://github.com/ossianravn/task-os-agent-plugin#if-you-installed-task-os-before-070) shows, and rename the two module keys in each project's `.taskos/workspace.yaml`.
+
+## 0.6.0 (2026-10-27)
+
+- **`verify` checks a draft before it goes out**: each claim against the records, and whether its source can settle it. It proposes line edits and never rewrites your draft.
+- Findings and corrections name the question they answer. System records say what their data can and cannot show, and how each agent reaches them.
+- A sent deliverable records the findings it carries and who received it, so a correction finds every place a wrong figure went.
+- Drafts of messages wait in `work/drafts/`. Each workstream gets its own handoff, and the handoff rewrites `work/views/overview.md`.
+
+After updating: nothing to change.
+
+## 0.1.0 to 0.5.0 (2026-10-26 and 2026-10-27)
+
+The first versions, before anyone outside the project used them.
+
+- 0.5.0: with Pele Board installed, your tasks and where the work stopped are shown on a live board in your browser. open-cu and Pele Board install from their own marketplaces.
+- 0.4.0: with open-cu installed, your agent works in apps and sites on your screen, and setup records how each system is reached.
+- 0.3.0 and 0.3.1: your agent saves facts and decisions without being asked, writes the handoff when work stops, and asks before any change outside the folder.
+- 0.2.0: Task OS speaks of projects instead of clients, so it fits work inside a company too.
+- 0.1.0: setup, brief, capture and handoff for Claude Code and Codex.

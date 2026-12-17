@@ -1,6 +1,6 @@
 {
   "name": "task-os",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Your assistant for projects and tasks: adopt a folder as a project hub, brief, capture, hand off and verify.",
   "contextFileName": "gemini-context.md"
 }

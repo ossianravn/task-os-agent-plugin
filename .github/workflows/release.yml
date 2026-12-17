@@ -1,0 +1,29 @@
+name: Release
+
+# A push to main that carries a core version without a release yet gets one: the tag v<version> on that commit,
+# with the version's section of CHANGELOG.md as its notes. The run fails when the section is missing.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish the release for a new version
+        run: |
+          version="$(node .github/release-notes.mjs version)"
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "v$version is already released."
+            exit 0
+          fi
+          node .github/release-notes.mjs notes > "$RUNNER_TEMP/notes.md"
+          gh release create "v$version" --target "$GITHUB_SHA" --title "Task OS $version" --notes-file "$RUNNER_TEMP/notes.md"

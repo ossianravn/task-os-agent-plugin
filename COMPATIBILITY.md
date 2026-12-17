@@ -102,6 +102,21 @@ Read from Gemini CLI 0.73.0's source, not observed in a session: it installs fro
 
 Not exercised for 0.10.0: a live Gemini CLI session (no sign-in on this machine), `/setup` in Antigravity's interactive session and app, setup and capture in either new host, and macOS.
 
+### Core 0.11.0: update notice, changelog and releases, 2026-12-17
+
+The brief says when a newer core is published, and each version gets a changelog section and a GitHub release ([decision 018](docs/decisions/018-update-notice-and-releases.md)). The managed block stays `v0.5`, and no skill description changed. All on Windows 11 Pro (10.0.26300), Node 24.19.0.
+
+| Host | Version | Source | Check | Outcome |
+| --- | --- | --- | --- | --- |
+| Node | 24.19.0 | a copy of the core with its version set to 0.9.0, in a generated hub | `hub.mjs brief` against GitHub, where `main` held 0.10.0 | the brief showed the notice with the host's command, under Claude Code's and Antigravity's variables. The brief that asked took 0.4 seconds, the next one 0.1 and made no request |
+| Node | 24.19.0 | the local checkout, same hub | `hub.mjs brief` with the installed version at or above the published one; with `update_check: false`; with `TASKOS_UPDATE_CHECK=0`; `board` and `overview` | no notice; with either switch no request and no file written; the other commands make no request |
+| Node | 24.19.0 | same, through a proxy address nothing listens on | `hub.mjs brief` with the request refused | no notice, no delay (0.14 seconds), and the next check set an hour ahead |
+| Node | 24.19.0 | `update.mjs` with the request replaced | 17 cases: each host's command, the daily limit, a failed request keeping the last answer, versions compared as numbers, a remembered answer that is not a version, a broken file, a clock set wrong | all passed. Text that is not a version never reaches the brief |
+| Node | 24.19.0 | local checkout | `node .github/release-notes.mjs version` and `notes` | printed 0.11.0 and its changelog section |
+| Claude Code and Antigravity CLI | 2.1.348 and 1.5.29 | local checkout | `claude plugin validate` on the marketplace and the core; `agy plugin validate plugins/task-os --strict` | passed |
+
+Not exercised for 0.11.0: the notice in a live session of any host, an install or update of 0.11.0 in any host, the check inside Codex's sandbox (`codex sandbox` did not return when run without a terminal), macOS, and a network that requires a proxy.
+
 Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Codex desktop app, WSL and macOS. open-cu, Pele Board and Agent Copywriting install from their own marketplaces, with the commands their READMEs document; their own compatibility records cover those installs, and this repo has not repeated them.
 
 ## Host behaviour observed

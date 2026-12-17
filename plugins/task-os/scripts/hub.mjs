@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { basename, dirname, join, resolve } from 'node:path';
 import yaml from './vendor/js-yaml.mjs';
 import { host } from './host.mjs';
+import { updateNotice } from './update.mjs';
 
 const RECORD_FOLDERS = ['records', 'tasks', 'workstreams', 'people', 'systems', 'evidence'];
 const HANDOFF_FIELDS = ['goal', 'state', 'working_state', 'verification', 'not_verified', 'evidence', 'decisions',
@@ -22,6 +23,8 @@ if (!hub) fail('This folder is not in a Task OS hub. The Task OS `setup` skill m
 
 const workspace = readYaml(join(hub, '.taskos/workspace.yaml'));
 const me = existsSync(join(hub, '.taskos/local/profile.yaml')) ? readYaml(join(hub, '.taskos/local/profile.yaml')).person : null;
+// Started here so the request, on the one brief a day that makes it, is under way while the records are read.
+const update = command === 'brief' && !argument ? updateNotice({ hub, host, off: workspace.update_check === false }) : null;
 
 const unreadable = [];
 const records = RECORD_FOLDERS.flatMap(readFolder);
@@ -51,6 +54,7 @@ const openTasks = ofType('task').filter((task) => ['active', 'waiting'].includes
 
 const commands = { brief, board, overview };
 if (!commands[command]) fail(`Unknown command "${command}". Use brief, board or overview.`);
+const updateLine = await update;
 console.log(commands[command](argument));
 
 function brief(slug) {
@@ -68,7 +72,7 @@ function brief(slug) {
   const setupState = join(hub, '.taskos/local/setup-state.yaml');
   const unfinished = existsSync(setupState) && !readYaml(setupState).finished_at;
   return page([
-    section(`# ${workspace.name}`, [...(unfinished ? ['Setup is not finished, so records may lack later corrections. Running the Task OS `setup` skill again continues it.'] : []), accessLine(), ...brokenRoutes(host).map((line) => `Broken: ${line}`)]),
+    section(`# ${workspace.name}`, [...(unfinished ? ['Setup is not finished, so records may lack later corrections. Running the Task OS `setup` skill again continues it.'] : []), accessLine(), ...brokenRoutes(host).map((line) => `Broken: ${line}`), ...(updateLine ? [updateLine] : [])]),
     section('## Workstreams', cut(open, 5, workstreamLine)),
     section('## Tasks', cut(openTasks, 10, taskLine)),
     newest && handoffText(newest),

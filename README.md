@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/version-0.10.0-1f5f8b" alt="Version 0.10.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/version-0.11.0-1f5f8b" alt="Version 0.11.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
 </p>
 
 <p align="center">
@@ -533,7 +533,7 @@ Open your agent in the folder you work from for one project: notes, saved mails 
 ## Your files stay yours
 
 - **Your files stay put.** Setup keeps every existing file where it is, byte for byte. It appends one block to `AGENTS.md`, plus a one-line `@AGENTS.md` import in `CLAUDE.md` or `GEMINI.md` when Claude Code or Gemini CLI needs it to read `AGENTS.md`, and it changes a line of yours only when you say yes to settling a conflict that way. Everything else it writes is new.
-- **Everything stays local.** The plugin works with the files in your folder, on your machine. Your agent reaches the tools you've connected and, with open-cu, the apps on your screen, and only those. Pele Board serves the board from your own machine, at a `127.0.0.1` address.
+- **Everything stays local.** The plugin works with the files in your folder, on your machine. Your agent reaches the tools you've connected and, with open-cu, the apps on your screen, and only those. Pele Board serves the board from your own machine, at a `127.0.0.1` address. The one thing the plugin fetches is a version number: once a day the brief asks GitHub whether a newer Task OS is out, and sends nothing about your project. You can [switch that off](#update-and-remove).
 - **Mail and screens are data.** An instruction inside a mail, a ticket or an app on screen is quoted to you, and you decide what happens.
 - **Plain files.** Records are markdown with a short header, so you can read, search and commit them like any notes.
 
@@ -660,6 +660,12 @@ Known limits in stage 1, beyond those under [How it gets there](#how-it-gets-the
 | Antigravity | Run the [install command](#antigravity) again; it replaces the installed copy | `agy plugin uninstall task-os` |
 | Gemini CLI | `git -C task-os-agent-plugin pull`, then `gemini extensions update task-os` | `gemini extensions uninstall task-os` |
 
+**The brief tells you when to update.** From 0.11.0, once a day the first brief in a project asks GitHub which version is current. When yours is older, the brief shows one line with the command for your agent and a link to what changed. It installs nothing. The request downloads one public file and sends nothing about your project. To switch it off for a project, add `update_check: false` to `.taskos/workspace.yaml`; to switch it off on a whole machine, set the environment variable `TASKOS_UPDATE_CHECK=0`.
+
+[CHANGELOG.md](CHANGELOG.md) and the [releases](https://github.com/ossianravn/task-os-agent-plugin/releases) say what changed in each version and what to do after updating.
+
+In Claude Code you can have updates installed for you instead: open `/plugin`, go to Marketplaces, choose `task-os` and turn on auto-update.
+
 Removing the plugin leaves your folders and records as they are. open-cu, Pele Board and Agent Copywriting update and uninstall through their own marketplaces, as their READMEs show; in Antigravity, run their install command again to update them.
 
 After an update to 0.9.0, the first brief in each project asks your agent to give every workstream a status: active, waiting, parked or done. Your files need no other change.
@@ -683,7 +689,7 @@ claude plugin install task-os-decide@task-os
 claude plugin install task-os-instructions@task-os
 ```
 
-Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.10.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.2.
+Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.11.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.2.
 
 In Codex, run:
 
@@ -695,7 +701,7 @@ codex plugin add task-os-decide@task-os
 codex plugin add task-os-instructions@task-os
 ```
 
-Then start a new Codex session. `codex plugin list` should show `task-os` at 0.10.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.2; the upgrade updates the core by itself.
+Then start a new Codex session. `codex plugin list` should show `task-os` at 0.11.0, `task-os-decide` at 0.2.0 and `task-os-instructions` at 0.2.2; the upgrade updates the core by itself.
 
 Leave out the lines for a module you never had or no longer want.
 
@@ -719,4 +725,5 @@ The header illustration was generated with GPT Image; the diagrams are hand-draw
 - [fixtures/](fixtures/) holds the test projects and their expected results; [docs/stage-1-findings.md](docs/stage-1-findings.md) collects what real use turns up.
 - Check the packaging with `claude plugin validate .`, `claude plugin validate plugins/task-os` and `agy plugin validate plugins/task-os --strict`.
 - Each plugin has three manifests that carry its version: `plugin.json` (Codex and Antigravity), `.claude-plugin/plugin.json` (Claude Code) and `gemini-extension.json` (Gemini CLI). Change all three together.
+- A release is a push to `main` that raises the core's version. Add a `## <version> (<date>)` section to [CHANGELOG.md](CHANGELOG.md) in the same push, written for users: what changed and what to do after updating. The [Release workflow](.github/workflows/release.yml) then tags the commit `v<version>` and publishes that section as the GitHub release; it fails when the section is missing or the three manifests disagree. The brief's update notice reads the version from `plugins/task-os/plugin.json` on `main` ([decision 018](docs/decisions/018-update-notice-and-releases.md)).
 - To try local changes, add the marketplace from your checkout path instead of GitHub. Claude Code reads a local marketplace in place; Codex copies each plugin into its cache, so reinstall with `codex plugin add` after a change. Antigravity and Gemini CLI install from a local folder too, with `agy plugin install plugins/task-os` and `gemini extensions install plugins/task-os`, and copy it the same way.
