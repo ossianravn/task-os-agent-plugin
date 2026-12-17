@@ -142,9 +142,10 @@ The three plugins' manifests and the marketplace's entries name Ossian Ravn Engm
 | --- | --- | --- | --- | --- |
 | Claude Code and Antigravity CLI | 2.1.348 and 1.5.29 | local checkout | `claude plugin validate` on the marketplace and the three plugins; `agy plugin validate --strict` on the three plugins | passed |
 | Claude Code | 2.1.348 | local checkout, isolated `CLAUDE_CONFIG_DIR` | `marketplace add`, `install` of all three plugins, `plugin list` | installed and enabled as 0.12.1, 0.2.1 and 0.2.3 |
+| Claude Code | 2.1.348 | GitHub at `a3c9f7b`, isolated `CLAUDE_CONFIG_DIR` | `marketplace add`, `install task-os@task-os`, then the manifest in the plugin cache | installed as 0.12.1; the cached manifest names the new author. The release workflow published v0.12.1 in 26 s |
 | Claude desktop app | Windows package 19.28495.1.0, with Claude Code 2.1.347 | the author's own user-scope install of 0.12.0 from GitHub, made with Claude Code | the plugin's page under "Your plugins", in a screenshot | Task OS 0.12.0 is listed with its six skills, an Update button and an on/off switch, so an install made with Claude Code reaches the desktop app. The page read "Unknown developer" although the manifest named an author |
 
-Not exercised for 0.12.1: whether the desktop app's page shows the new name, an install or update made through the desktop app's own plugin pages (the README's steps there follow Anthropic's documentation and the one page seen), an update from GitHub in any host, and Codex and Gemini CLI installs.
+Not exercised for 0.12.1: whether the desktop app's page shows the new name, an install or update made through the desktop app's own plugin pages (the README's steps there follow Anthropic's documentation and the one page seen), an update from an installed 0.12.0 in any host, and Codex and Gemini CLI installs.
 
 Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Codex desktop app, WSL and macOS. open-cu, Pele Board and Agent Copywriting install from their own marketplaces, with the commands their READMEs document; their own compatibility records cover those installs, and this repo has not repeated them.
 
