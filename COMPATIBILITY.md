@@ -146,12 +146,16 @@ The three plugins' manifests and the marketplace's entries name Ossian Ravn Engm
 | Claude Code | 2.1.348 | GitHub at `03bf2a5`, the author's own user-scope install | `claude plugin marketplace update task-os`, then `claude plugin update` for each of the three plugins | 0.12.0 → 0.12.1, 0.2.0 → 0.2.1 and 0.2.2 → 0.2.3; the cached core manifest names the new author. A `/reload-plugins` in the desktop app before these commands had changed nothing, because it does not fetch a marketplace |
 | Claude desktop app | Windows package 19.28495.1.0, with Claude Code 2.1.347 | the author's own user-scope install of 0.12.0 from GitHub, made with Claude Code | the plugin's page under "Your plugins", in a screenshot | Task OS 0.12.0 is listed with its six skills, an Update button and an on/off switch, so an install made with Claude Code reaches the desktop app. The page read "Unknown developer" although the manifest named an author |
 
-Not exercised for 0.12.1: whether the desktop app's page shows the new name, an install or update made through the desktop app's own plugin pages (the README's steps there follow Anthropic's documentation and the one page seen), an update from an installed 0.12.0 in Codex, Antigravity or Gemini CLI, and Codex and Gemini CLI installs.
+| Claude desktop app | Windows package 19.28495.1.0 | the same install after the update to 0.12.1 | the plugin's page under Settings → Plugins, in a screenshot | the page shows v0.12.1 and still reads "Unknown developer". The Update button is greyed out |
+
+Not exercised for 0.12.1: an install, update or removal made through the desktop app's own plugin pages, an update from an installed 0.12.0 in Codex, Antigravity or Gemini CLI, and Codex and Gemini CLI installs.
 
 Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Codex desktop app, WSL and macOS. open-cu, Pele Board and Agent Copywriting install from their own marketplaces, with the commands their READMEs document; their own compatibility records cover those installs, and this repo has not repeated them.
 
 ## Host behaviour observed
 
+- The Claude desktop app (Windows package 19.28495.1.0) shows "Unknown developer" on the page of a plugin installed from a GitHub marketplace of one's own, whatever its manifest says: seen with `author.name` set in `plugin.json` and in the marketplace entry, and with `repository` set, on 0.12.0 and 0.12.1. The app's code draws that line from an author name, else a repository, else "Unknown developer", so the page's copy of the plugin carries neither. No manifest field changes it.
+- `/reload-plugins` in the Claude desktop app re-reads what is installed and fetches nothing. `claude plugin marketplace update` and `claude plugin update` in a terminal are what bring a new version. Whether the page's Update button fetches one is not known: it was greyed out both times it was seen.
 - Codex 0.163.0 shows about 200 characters of a skill description in the model's skill list and cuts the rest. Two descriptions were shortened to fit.
 - Codex lists plugin skills as `<plugin>:<skill>`, the same form as Claude Code's `/plugin:skill`.
 - `codex plugin marketplace add` did not install the core plugin, despite `INSTALLED_BY_DEFAULT`; `codex plugin add task-os@task-os` did.

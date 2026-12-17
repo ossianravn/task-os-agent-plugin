@@ -63,7 +63,7 @@ claude plugin install task-os@task-os
 
 ### Claude desktop app
 
-The **Code** tab of the Claude desktop app is Claude Code, and its local sessions share Claude Code's plugins. Install Task OS with the two terminal commands above, then start a new local session in the Code tab. Task OS is now listed under **+** → **Plugins** → **Manage plugins**, and typing `/task-os:` lists the same six skills.
+The **Code** tab of the Claude desktop app is Claude Code, and its local sessions share Claude Code's plugins. Install Task OS with the two terminal commands above, then start a new local session in the Code tab. Task OS is now listed under **Settings** → **Plugins**, and typing `/task-os:` lists the same six skills.
 
 If your terminal does not know `claude`, install [Claude Code](https://claude.com/claude-code) first. Cloud sessions and the Chat and Cowork tabs keep their own plugins and do not get Task OS this way.
 
@@ -122,7 +122,7 @@ Open your agent in the folder you work from for one project: notes, saved mails 
 | Agent | Update | Remove |
 | --- | --- | --- |
 | Claude Code | `claude plugin marketplace update task-os`, then `claude plugin update task-os@task-os` | `claude plugin uninstall task-os@task-os` |
-| Claude desktop app | The Claude Code commands update it here too. Or open Task OS under **+** → **Plugins** → **Manage plugins** and click **Update** | The Claude Code command, or uninstall it under **Manage plugins** |
+| Claude desktop app | The Claude Code commands update it here too; run `/reload-plugins` in a session that is already open. Task OS's page under **Settings** → **Plugins** shows the installed version | The Claude Code command |
 | Codex | `codex plugin marketplace upgrade task-os` | `codex plugin remove task-os@task-os` |
 | Antigravity | Run the [install command](#antigravity) again; it replaces the installed copy | `agy plugin uninstall task-os` |
 | Gemini CLI | `git -C task-os-agent-plugin pull`, then `gemini extensions update task-os` | `gemini extensions uninstall task-os` |
