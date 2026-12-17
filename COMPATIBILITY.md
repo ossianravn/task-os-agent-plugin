@@ -114,6 +114,7 @@ The brief says when a newer core is published, and each version gets a changelog
 | Node | 24.19.0 | `update.mjs` with the request replaced | 17 cases: each host's command, the daily limit, a failed request keeping the last answer, versions compared as numbers, a remembered answer that is not a version, a broken file, a clock set wrong | all passed. Text that is not a version never reaches the brief |
 | Node | 24.19.0 | local checkout | `node .github/release-notes.mjs version` and `notes` | printed 0.11.0 and its changelog section |
 | Claude Code and Antigravity CLI | 2.1.348 and 1.5.29 | local checkout | `claude plugin validate` on the marketplace and the core; `agy plugin validate plugins/task-os --strict` | passed |
+| GitHub Actions | `ubuntu-latest`, `actions/checkout@v7` | the push of `7709cd1` to `main` | the Release workflow | tagged that commit `v0.11.0` and published the release with the changelog section as its notes, in 7 seconds |
 
 Not exercised for 0.11.0: the notice in a live session of any host, an install or update of 0.11.0 in any host, the check inside Codex's sandbox (`codex sandbox` did not return when run without a terminal), macOS, and a network that requires a proxy.
 
