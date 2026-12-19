@@ -9,7 +9,7 @@ The reader of these files is an agent. It starts each session with nothing but w
 
 For text that people read, use the `copywriting` skill from Agent Copywriting when it is available.
 
-Before you write, read the file you are changing, `work/glossary.md`, and the descriptions of the other skills in this session. When the user asks for a review, reply with each line that falls short, the section below it falls short of, and the text you suggest; change the file when the user says so.
+Before you write, read the file you are changing, `work/glossary.md`, the titles in `work/concepts/`, and the descriptions of the other skills in this session. When the user asks for a review, reply with each line that falls short, the section below it falls short of, and the text you suggest; change the file when the user says so.
 
 ## 1. Put each line where it loads
 
@@ -49,7 +49,7 @@ Put each rule in the last of these places that is still read when the rule appli
 - Search the managed block, `work/ways-of-working.md` and the hub's skills for the rule before adding it. When it already has a line, change that line.
 - Write a rule once and link to it from everywhere else. The record format lives only in the core plugin's `references/record-format.md`.
 - Leave out what the agent can read from the folder or a command, such as file lists and configuration values, unless finding it is slow or easy to get wrong. Keep what no file shows: conventions, the reasons behind choices, and traps.
-- Use the hub's words, one per idea and the same one everywhere: `basis`, draft-first, ask-first, handoff, and the terms in `work/glossary.md`.
+- Use the hub's words, one per idea and the same one everywhere: `basis`, draft-first, ask-first, handoff, the terms in `work/glossary.md` and the titles of the concepts in `work/concepts/`.
 - In `work/ways-of-working.md`, write each default as one line: a short name, then the action and the audience or channel it applies to. "Periods: in status mails to the client, name the dates each figure covers."
 - Cut as you would cut prose for a person: a line stays only if the agent would act differently without it.
 

@@ -12,8 +12,8 @@ In setup, the Task OS `setup` skill owns the questions and writes the answers. U
 ## 1. Gather what is open
 
 1. Find the hub: the nearest `.taskos/workspace.yaml` at or above the working directory. If there is none, say so, suggest the Task OS `setup` skill, and stop.
-2. Read the workstream file, the records in `work/records/` with its `workstream_id`, the sources those records cite, its tasks, `work/glossary.md`, the communication documents mapped in `.taskos/workspace.yaml`, and the person records of everyone involved. When the workstream has no file yet, have `capture` create it first.
-3. List each open item and sort it. Split an item that is partly settled, and sort only its open part.
+2. Read the workstream file, the records in `work/records/` with its `workstream_id`, the sources those records cite, its tasks, `work/glossary.md`, the concepts in `work/concepts/`, the communication documents mapped in `.taskos/workspace.yaml`, and the person records of everyone involved. When the workstream has no file yet, have `capture` create it first.
+3. List each open item and sort it. Split an item that is partly settled, and sort only its open part. A `proposed` concept that the workstream's records or drafts use is an open item: its `owner` decides it, and a concept without an owner is "Unclear who decides".
    - **Already settled**: the workstream's `outcome` or a decision record says it, or the person who decides that matter decided or asked for it in a mail, ticket or other source. Capture a decision found in a source as a `decision` with `basis: reported` that cites it. A settled item stays settled unless the user reopens it; when a new fact conflicts with it, put "Reopen <item>?" in the round.
    - **A fact**: the folder, the records, a mapped source or a system can answer it. Look it up and capture it as a finding. When you cannot find it, put it to the user, or "Shall I ask <name>?" when another person would know. A fact that points to an answer goes into a choice's recommendation; the choice stays the user's or the decider's.
    - **The user's choice**: the user decides this matter, by `authority: decides` in their person record and what its body says they decide, or because it concerns only their own work.
@@ -45,7 +45,8 @@ Before the next round, save every answer through the Task OS `capture` skill:
 - A settled choice: a `decision` with `basis: user_stated`. Its body names who decided, the options considered and the records the recommendation rested on.
 - A fact the user states, in an answer or along the way: a `finding` with `basis: user_stated`. Judge `source_settles` as for any source: when the user is passing on a figure from a report or a colleague, set `partly` or `no` and name that source in `settled_by`.
 - An answer to "Who decides <matter>?": a line in that person's record saying they decide it. Their choice then joins the next round, as the user's own or as "Shall I ask".
-- A new project term: a row in `work/glossary.md`.
+- A new project term: a row in `work/glossary.md`, or a concept when `capture` calls for one.
+- The meaning or the count of a term the user decides: the `decision`, then the concept as `agreed`, citing it.
 - A new owner, deadline or next step: the task it belongs to, created through `capture` when there is none.
 - The workstream's `state`: what is now settled, with the ids of the decision records, and what is still open.
 

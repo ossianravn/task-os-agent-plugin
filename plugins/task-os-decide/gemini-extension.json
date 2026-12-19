@@ -1,5 +1,5 @@
 {
   "name": "task-os-decide",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Task OS rounds of questions that settle open choices and record each one as a decision"
 }

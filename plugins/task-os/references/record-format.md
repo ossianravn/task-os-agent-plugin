@@ -36,6 +36,8 @@ supersedes: []                   # optional ids; never a cycle
 ---
 ```
 
+Put a value in double quotes when it holds a colon followed by a space, and a list item when it holds a comma: unquoted, the first makes the file unreadable and the second splits one item into two.
+
 The body holds the statement in full, then who said or saw it, when, and where. When one source at one scope gives several related figures, they go in a table in one finding's body. Use workspace-relative paths only.
 
 ## Paths
@@ -44,7 +46,7 @@ The body holds the statement in full, then who said or saw it, when, and where. 
 | --- | --- |
 | finding, decision, correction, progress, lesson, handoff | `work/records/YYYY/YYYY-MM-DD-<type>-<slug>.md` |
 | task | `work/tasks/T-<n>-<slug>.md` |
-| workstream, person, system | `work/workstreams/<slug>.md`, `work/people/<slug>.md`, `work/systems/<slug>.md` |
+| workstream, person, system, concept | `work/workstreams/<slug>.md`, `work/people/<slug>.md`, `work/systems/<slug>.md`, `work/concepts/<slug>.md` |
 | evidence | `work/evidence/YYYY-MM-DD-<system>-<slug>.md` |
 | inbox | `work/inbox/YYYY-MM-DD-<slug>.md` |
 
@@ -93,6 +95,37 @@ Judge `source_settles` from the system record's `can_show` and `cannot_show`, an
 
 A deliverable, a draft, the overview and any summary an agent wrote show what someone was told. Cite one for that, never for whether its statements are true: cite the raw source they rest on, and when none is in reach, set `source_settles: no` and name the source that would settle it.
 
+## Terms and concepts
+
+A term has one of two homes. A plain term, such as an abbreviation or a Danish and English pair, is a row in `work/glossary.md`. A term the work relies on to be exact is a `concept` record. A term gets a concept when one of these holds:
+
+- A figure is given under it that changes with how it is counted: a rate, a target, a number of leads. The figure may stand in a source, a record or text for others.
+- Text for others must use a set word for it, or avoid one.
+- Someone other than the user decides what it means.
+- Two sources use it with different meanings.
+
+A count of things that the sources give in one way, such as newsletters sent or recipients, makes no concept by itself: the word is a glossary row when it needs explaining, and how the count was made goes in the finding. The column names of an export are described in the system record. A rule about a class of words, such as "no abbreviations", goes in the person record or `work/ways-of-working.md`; only the terms it names get a concept.
+
+Before you write a concept, search the titles, `aliases` and `avoid` in `work/concepts/`: a term names one concept. When the term has a glossary row, carry the row's aliases and meaning into the concept and remove the row. When one word has two meanings, the concept holds the meaning that its wording rule or the newest text for others gives it, and its body names the other use and where it appears.
+
+The title is the term as text for others writes it: in the hub's `language.outgoing`, in its dictionary form, in lower case unless it is a name. A concept belongs to the whole hub and has no `workstream_id`. `source_refs` cites where the sources use or define the term. A concept is edited in place, so a change to it is never a `correction`.
+
+`concept_status` says whose meaning the record holds:
+
+- `proposed`: the meaning is ours, or our reading of someone's word, and the owner has not confirmed it. An agent writes `proposed` unless it can cite what `agreed` requires.
+- `agreed`: the people who use the term mean this. `source_refs` cites where: the organisation's own definition, the owner's confirmation, or the `decision` record that holds it, when the user is the owner or passes the owner's word on with no source in reach. A concept that exists only for a wording rule is `agreed` when it cites the person who set the rule, because it holds no meaning to confirm. For a term that figures are given under, a wording rule leaves the meaning `proposed`.
+- `retired`: the term is out of use. The record stays for the records that name it; `replaced_by` names the concept that took over, when one did.
+
+`owner` is the person who decides what the term means: the one who set its wording or reports its figures in the sources, in that order when they differ, or whose person record says they decide it. A figure in a text of our own makes no one the owner. Leave it out when the records point to no one; the brief then shows the term without an owner.
+
+`aliases` holds the other names that mean the same: abbreviations and other-language forms. `avoid` holds the names that text for others never uses; such a text uses the title or an alias. A word under `avoid` is not repeated in `aliases`. `internal: true` marks a working name of our own: text for others describes the thing from its `meaning`. Leave `avoid` and `internal` out when the term has no such rule. A statement that uses the title, an alias or a word under `avoid` is a statement about the concept.
+
+`measured_by` is the one approved way to count a term that figures are given under: the system, the method, and what the count leaves out. Set it from what a source says about how the term is counted: the owner, the organisation's own material, or the system's own definition, in a place you can cite in `source_refs`. Leave it out when no source says; our own notes and an export's column names are no source for it. On a `proposed` concept it is a proposal like the meaning.
+
+`measures`, on a finding or a correction, lists the concepts whose `measured_by` the record's figures follow: the same system, the same method, the same things left out. A figure counted another way, or under a concept without `measured_by`, stays out of `measures`, and the record's title and `question` name what was counted ("opens as a share of all recipients"). When the source does not say how a figure was counted, the title says that. Set `measures` when you write the record, because the record is never edited afterwards.
+
+A change to the `meaning` or `measured_by` of an `agreed` concept is first a `decision` record that names who decided. Then edit the concept and cite the decision in `source_refs`. For every change to `meaning`, `concept_status` or `measured_by`, add one line per field to the end of the concept's body: `- <now>: <field> changed from <old> to <new>, <the decision or source it rests on>`, with the `now` that `new-id.mjs` printed and "none" for a field that was empty. A finding whose `created_at` is earlier than the newest such line for `measured_by` was counted the earlier way, and keeps its figure as counted then.
+
 ## Sources
 
 `source_refs` lists where the claim comes from. It is required for a `finding`, `decision` or `correction` whose basis is `reported` or `observed`. In stage 1 it holds shorthand, which the core resolves into evidence ids from stage 2:
@@ -107,18 +140,19 @@ For a live source that may change or vanish (a query, a chat message, a call, an
 
 - A record is superseded when another record lists its id under `supersedes`. Search `work/` for a record's id before citing it as current.
 - `finding`, `decision`, `correction`, `lesson`, `progress` and `evidence` files are never edited after they are written. A change is a new record: a `correction` for a claim, a new `evidence` record for a new observation.
-- `task`, `workstream`, `person`, `system` and `inbox` files are edited in place; set `updated_at` on every edit.
+- `task`, `workstream`, `person`, `system`, `concept` and `inbox` files are edited in place; set `updated_at` on every edit.
 - A `handoff` is replaced in place by later writes in the same session for the same workstream.
 
 ## Type fields
 
 ```yaml
 # finding
-question: What open rate do the July–August campaigns in the export show?
+question: What share of all recipients opened the July–August campaigns in the export?
 basis: observed
 knowledge_state: current
 source_settles: yes              # yes | partly | no
 settled_by: <the source that would settle it>   # when partly or no
+measures: [<concept ids>]        # optional, also on a correction: the concepts whose measured_by its figures follow
 
 # decision, lesson
 basis: reported
@@ -144,15 +178,15 @@ deliverable:                     # only when something addressed to someone else
 
 # handoff: one per session and workstream; workstream_id is required
 goal: The outcome being worked toward
-state: [What is true now, with record ids]
-working_state: [What the next session must find or recreate: branch and revision, local changes, what is running]  # optional
-verification: [A check, its result, and the revision or circumstances it applies to]  # optional
-not_verified: [What was changed but not checked, or a check that could not be run, and what or who would check it]  # optional
+state: ["What is true now, with record ids"]
+working_state: ["What the next session must find or recreate: branch and revision, local changes, what is running"]  # optional
+verification: ["A check, its result, and the revision or circumstances it applies to"]  # optional
+not_verified: ["What was changed but not checked, or a check that could not be run, and what or who would check it"]  # optional
 evidence: [<ids>]
 decisions: [<ids>]
 lessons: [<ids>]                 # optional
 artifacts: [<workspace-relative paths>]
-blockers: [What stops progress, and who can unblock it]
+blockers: ["What stops progress, and who can unblock it"]
 next_action: The one next step, concrete enough to start without asking
 rationale: Why that step comes next
 
@@ -179,8 +213,8 @@ role: Head of Digital, Acme
 authority: decides               # decides | recommends | informed
 channels: [email]
 preferences: Only what the person stated, with its source
-knows: [What they already know about the work, such as how GA4 counts a purchase]
-does_not_know: [What to explain or leave out, such as server-side tagging]
+knows: ["What they already know about the work, such as how GA4 counts a purchase"]
+does_not_know: ["What to explain or leave out, such as server-side tagging"]
 aliases: [KD]
 
 # system
@@ -197,8 +231,21 @@ routes:                          # direct only: one entry per host and way in
 supplied_by: <person id>         # via_person only
 environments: [production, staging]
 resources: [properties/123456]  # for on_screen: the app or the site address
-can_show: [What its data can establish, at what scope]
-cannot_show: [What it cannot, and why, such as "what the crawler received: the status column comes from a sampled application log"]
+can_show: ["What its data can establish, at what scope"]
+cannot_show: ['What it cannot, and why, such as "what the crawler received: the status column comes from a sampled application log"']
+
+# concept: the title is the term as text for others writes it
+meaning: Unique opens as a share of the mails a campaign delivered   # one line
+aliases: [open rate]             # other names, abbreviations, other-language forms
+concept_status: proposed         # proposed | agreed | retired
+owner: <person id>               # who decides what the term means; optional
+avoid: [OR]                      # optional: names for it that text for others never uses
+internal: false                  # optional; true marks a working name of our own, which text for others replaces with a description
+measured_by:                     # only for a term that figures are reported under
+  system: <system id>            # the one system that counts it
+  method: Unique opens divided by delivered mails, per campaign
+  leave_out: ["Bounced mails, because they were never delivered"]   # each with its reason
+replaced_by: <concept id>        # optional, when retired
 
 # evidence
 system: ga4
@@ -222,11 +269,13 @@ A system record's body holds its operating notes: how to get in, which profile o
 
 A handoff's `working_state`, `verification`, `not_verified` and `lessons` are optional: leave out a field that would be empty. `working_state` holds what belongs to the moment and has no record of its own. It may name a folder outside the hub, such as a code repository, by its absolute path. How to operate a system, such as a build command or a sign-in step, stays in its system record. A `verification` line says what a check showed when it ran; after a later change to what it checked, the line moves to `not_verified`. A check result that will be stated to someone else is also captured as a `finding`.
 
+A concept's body holds the definition in full, the query or formula when there is one, and then its dated change lines.
+
 A lesson's body says what was tried, what happened and under which conditions, and for a failed approach what would make a retry worthwhile.
 
 ## Documents that are not records
 
-`work/context.md`, `work/ways-of-working.md`, `work/glossary.md` and `work/adoption.md` are plain markdown without frontmatter, created from the plugin's `templates/`. A glossary term is a row in the table in `work/glossary.md`. `work/adoption.md` says where setup put each part of the project's old files.
+`work/context.md`, `work/ways-of-working.md`, `work/glossary.md` and `work/adoption.md` are plain markdown without frontmatter, created from the plugin's `templates/`. A plain term is a row in the table in `work/glossary.md`; "Terms and concepts" above says which terms get a concept record instead. `work/adoption.md` says where setup put each part of the project's old files.
 
 ### The overview
 

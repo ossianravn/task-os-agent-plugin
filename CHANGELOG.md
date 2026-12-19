@@ -2,6 +2,18 @@
 
 What changed in each version of Task OS, newest first, and what you need to do after updating. The version numbers are the core plugin's; a module's own version is named where it changed. The [README](https://github.com/ossianravn/task-os-agent-plugin#update-and-remove) has the update command for each agent.
 
+## 0.13.0 (2026-12-19)
+
+- **A term that figures depend on gets a record of its own.** For a term such as "open rate" or "lead", your assistant writes down what it means, who decides that, and how to count it. The records are in `work/concepts/`. Plain terms stay in the glossary.
+- **Your assistant proposes, and the person who decides confirms.** A term that figures depend on is saved as proposed. It becomes agreed when the person who decides it has said so, and the record points at where they said it. The brief lists the proposed terms.
+- **`verify` holds each figure to its term.** A figure is given as the open rate when it was counted the agreed way. For another count, `verify` suggests wording that names the count. While a term is proposed, it suggests stating the meaning in the sentence.
+- **A term holds the words to leave out.** These are the words a reader asked you to avoid, such as "CTR", and working names of your own. `verify` suggests the word to use.
+- `task-os-decide` is 0.2.2: its rounds include the proposed terms. `task-os-instructions` is 0.2.4: it reads the terms' records.
+
+After updating: nothing to change. Your glossary stays as it is. Your assistant moves a term to a record of its own when a figure or a wording rule comes up for it. To go through the whole glossary at once, run setup again: it shows you the rows it would move.
+
+A figure saved before its term had a record has no link to it. For such a figure, `verify` suggests wording that names how it was counted.
+
 ## 0.12.1 (2026-12-17)
 
 - **Task OS names its developer.** The plugin and its two modules now give Ossian Ravn Engmark and ossianravn.dev as their author, where an agent's plugin list shows one. `task-os-decide` is 0.2.1 and `task-os-instructions` is 0.2.3 for the same reason.

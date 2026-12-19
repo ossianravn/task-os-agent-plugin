@@ -43,7 +43,7 @@ to: jonas                     # the recipient's handle
 subject: One line the recipient's brief can show
 sent_at: 2026-12-17T13:05:00.000Z   # `now` from new-id.mjs when the packet is written
 re: 019a3c2e-…                # answer: the question's id; correction: the id of the packet it corrects
-needs_access: [What the statements rest on that the recipient cannot open from this packet, such as "GA4 property 123456"]
+needs_access: ['What the statements rest on that the recipient cannot open from this packet, such as "GA4 property 123456"']
 ---
 ```
 

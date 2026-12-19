@@ -12,7 +12,7 @@ import yaml from './vendor/js-yaml.mjs';
 import { host } from './host.mjs';
 import { updateNotice } from './update.mjs';
 
-const RECORD_FOLDERS = ['records', 'tasks', 'workstreams', 'people', 'systems', 'evidence'];
+const RECORD_FOLDERS = ['records', 'tasks', 'workstreams', 'people', 'systems', 'concepts', 'evidence'];
 const HANDOFF_FIELDS = ['goal', 'state', 'working_state', 'verification', 'not_verified', 'evidence', 'decisions',
   'lessons', 'artifacts', 'blockers', 'next_action', 'rationale'];
 const ID = /[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/gi;
@@ -69,6 +69,7 @@ function brief(slug) {
   const newest = [...handoffs.values()].sort(newestFirst)[0];
   const claims = records.filter((record) => ['candidate', 'disputed'].includes(record.knowledge_state) && !superseded.has(record.id))
     .sort(newestFirst);
+  const proposed = ofType('concept').filter((concept) => concept.concept_status === 'proposed').sort(newestFirst);
   const inbox = existsSync(join(hub, 'work/inbox')) ? readdirSync(join(hub, 'work/inbox')).length : 0;
   const setupState = join(hub, '.taskos/local/setup-state.yaml');
   const unfinished = existsSync(setupState) && !readYaml(setupState).finished_at;
@@ -79,6 +80,7 @@ function brief(slug) {
     section('## From colleagues', fromColleagues()),
     newest && handoffText(newest),
     section('## Open claims', claims.length ? [`${claims.length} open. Newest:`, ...claims.slice(0, 3).map((claim) => `- ${claim.title} (${claim.knowledge_state})`)] : []),
+    section('## Terms not yet agreed', proposed.length ? [`${proposed.length} proposed. Newest:`, ...proposed.slice(0, 3).map(conceptLine)] : []),
     section('## Workstreams without a status', workstreams.filter((item) => !item.workstream_status).map((item) => `- ${item.path}`)),
     section('## Unreadable records', unreadable.map(({ path, cause }) => `- ${path}: ${cause}`)),
     `Inbox: ${inbox}\nWays of working: \`work/ways-of-working.md\`\nSearch the records before asserting anything about this project.`,
@@ -207,6 +209,13 @@ function taskLine(task, length = 160) {
   const waiting = task.task_status === 'waiting' && waitsOn.length ? ` on ${waitsOn.join(', ')}` : '';
   const seen = task.external ? ` ${task.external.system} ${task.external.ref}: ${task.external.last_observed_status ?? 'status not seen'}${task.external.observed_at ? ` on ${day(task.external.observed_at)}` : ''}.` : '';
   return `- T-${task.number} ${task.title} (${task.task_status}${waiting}${due}): ${sentence(clip(withTitles(text(task.next_action ?? 'next step not set')), length))}${seen}`;
+}
+
+// A proposed concept holds our reading of a term, so the line names who can confirm it.
+function conceptLine(concept) {
+  const owner = byId.get(concept.owner)?.title;
+  const meaning = clip(text(concept.meaning ?? ''), 120);
+  return `- **${text(concept.title)}**: ${meaning ? `${sentence(meaning)} ` : ''}${owner ? `${owner} decides.` : 'No one is named to decide it.'}`;
 }
 
 function accessLine() {

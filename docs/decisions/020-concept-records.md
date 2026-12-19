@@ -21,12 +21,12 @@ The fixture `project-b` has the first kind. Anna reports an open rate of 41 %. H
 
 A term gets a concept record when one of these holds:
 
-- A figure is reported under it.
+- A figure is given under it that changes with how it is counted: a rate, a target, a number of leads.
 - Text for others must use a set word for it, or avoid one.
 - Someone other than the user decides what it means.
 - Two sources use it with different meanings.
 
-Every other term stays a row in `work/glossary.md`. A term is in one of the two places. When a term gets a concept record, `capture` removes its row.
+A plain count of things, such as newsletters sent, makes no concept. Every other term stays a row in `work/glossary.md`. A term is in one of the two places. When a term gets a concept record, `capture` removes its row.
 
 A concept is the file `work/concepts/<slug>.md`. It is edited in place, like a person or a system record. After the common frontmatter it has these fields:
 
@@ -37,12 +37,12 @@ meaning: Unique opens as a share of the mails a campaign delivered
 aliases: [open rate]               # other names, abbreviations, other-language forms
 concept_status: proposed           # proposed | agreed | retired
 owner: <person id>                 # who decides what the term means; here Anna
-avoid: []                          # words that text for others never uses for it
-internal: false                    # true: our working name; text for others describes the thing
+avoid: [OR]                        # optional: names for it that text for others never uses
+internal: false                    # optional; true marks our working name, which text for others describes instead
 measured_by:                       # only for a term that figures are reported under
   system: <system id>              # the one system that counts it; here Mailchimp
   method: Unique opens divided by delivered mails, per campaign
-  leave_out: [Bounced mails, because they were never delivered]
+  leave_out: ["Bounced mails, because they were never delivered"]
 replaced_by: <concept id>          # optional, when retired
 source_refs: [mail:<message-id>]   # where the meaning comes from
 ```
@@ -53,6 +53,7 @@ The body holds the definition in full, and the query or formula when there is on
   - `proposed`: the meaning is ours, or our reading of someone's word, and the owner has not confirmed it.
   - `agreed`: the people who use the term mean this. It is their own stated meaning, or the owner confirmed ours. `source_refs` cites where.
   - `retired`: the term is out of use. The record stays for the records that name it.
+  - A concept that exists only for a wording rule is `agreed` when it cites the person who set the rule. It holds no meaning to confirm.
 - **`measured_by`** is the one approved way to count the term: the system, the method and what the count leaves out.
 - **`measures`** is a new field on findings and corrections. It lists the concepts whose `measured_by` the record's figures follow. A figure counted another way stays out of `measures`, and the record's title names what was counted. The link is set when the record is written, because findings are never edited.
 
@@ -63,8 +64,8 @@ The body holds the definition in full, and the query or formula when there is on
   - Before it records a figure under a concept, it reads `measured_by`. The finding lists the concept in `measures` only when the figure is counted that way.
   - A change to the meaning or the count of an `agreed` concept is first a `decision` that names who decided. The concept then cites that decision.
 - **`verify`** checks three more things in a draft.
-  - A figure stated under a concept is `supported` only when its finding lists the concept in `measures`. A figure counted another way, or under an earlier `measured_by`, is `qualified`, and the line edit names how it was counted.
-  - A statement that rests on a `proposed` concept is `qualified`. The line edit states the meaning in the sentence.
+  - A figure about a concept that has `measured_by` is `supported` only when its finding lists the concept in `measures`. A figure counted another way, or under an earlier `measured_by`, is `qualified`, and the line edit names how it was counted.
+  - A statement that rests on a `proposed` concept is `qualified`. The line edit states the meaning in the sentence. When the figure there was counted another way, the edit names that count. A figure whose count no record gives is credited to its source.
   - A word under `avoid`, or the title of an `internal` concept, gets a line edit.
 - **`brief`** lists the `proposed` concepts: how many, and the three newest with their owners.
 - **`recall`**, from stage 2, expands a query with the aliases of concepts as it does with glossary aliases.
@@ -101,7 +102,9 @@ The user approved the design on 2026-12-19, with three consequences named to the
 Stage 1, in core 0.13.0:
 
 - `references/record-format.md` gains the concept type and `measures`.
-- `capture`, `verify` and the brief script follow the section "What reads a concept".
+- `capture`, `verify` and the brief script follow the section "What reads a concept". `setup` writes a concept for each term that meets one of the four conditions.
+- A concept has no history lines yet. The skills add a dated line to the end of its body for each change to `meaning`, `concept_status` or `measured_by`, and `verify` reads the newest one for `measured_by`.
+- When the user is the owner, or passes the owner's word on, `capture` first writes a `decision`, and the concept cites it.
 - Existing hubs keep their glossary. `capture` moves a row to a concept when one of the four conditions appears. A rerun of `setup` proposes the rows to move. No action is needed on update.
 
 Stage 2:
@@ -113,6 +116,16 @@ Stage 2:
 - Acceptance scenario 13 covers the open rate in `project-b`.
 
 Before stage 2 starts, `fixtures/project-b/expected/expected.yaml` needs the expected concept and the expected `verify` results for it, written and reviewed before any agent runs.
+
+## What the first runs changed
+
+Four agents with no context carried out `capture`, `verify` (twice) and `setup` on hubs built from `project-b`, before the release. Three results changed the design as first drafted:
+
+- **`setup` wrote five concepts for a project with five source files.** It read "a figure is reported under it" to cover "6 newsletters" and "4,060 recipients". The first condition now asks for a figure that changes with how it is counted, and a plain count makes no concept.
+- **A wording rule waited for a confirmation that nobody owed.** "Write mål, never KPI" became a `proposed` concept. A concept that holds only a wording rule is now `agreed` when it cites who set the rule.
+- **A concept without `measured_by` could never support a figure.** `verify` now applies the `measures` check only to a concept that has `measured_by`.
+
+[COMPATIBILITY.md](../../COMPATIBILITY.md), under "Core 0.13.0", has each run and its outcome.
 
 ## Known gaps
 

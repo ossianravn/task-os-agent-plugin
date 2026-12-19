@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/version-0.12.1-1f5f8b" alt="Version 0.12.1"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/version-0.13.0-1f5f8b" alt="Version 0.13.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
 </p>
 
 <p align="center">
@@ -180,7 +180,7 @@ You run setup once, in the folder you work from. It reads what is already there,
    An occasional job stops after the fourth. Every project ends with one more: which optional modules to turn on.
    </details>
 
-4. **It writes the project into `work/`.** People with their role, authority, stated preferences and what they already know; systems with how you reach each from each agent, and what their data can and can't show; the project's context, terms and ways of working; each workstream and its tasks. Notes from Claude Code's memory move in too, and leave the memory only when you say so. From your log and saved material it also records the findings and decisions your current work rests on, each pointing at the lines it came from and saying whether that source can settle it. A claim that a later note corrected is kept together with its correction.
+4. **It writes the project into `work/`.** People with their role, authority, stated preferences and what they already know; systems with how you reach each from each agent, and what their data can and can't show; the project's context, terms and ways of working; a record for each term that figures depend on, which you confirm first; each workstream and its tasks. Notes from Claude Code's memory move in too, and leave the memory only when you say so. From your log and saved material it also records the findings and decisions your current work rests on, each pointing at the lines it came from and saying whether that source can settle it. A claim that a later note corrected is kept together with its correction.
 5. **It adds its block to `AGENTS.md`.** Your existing instructions stay exactly as they are; the Task OS block goes at the end. Where your rules and the block disagree, setup shows you both and asks which wins. When the block wins, it offers to edit your line so the two agree, and changes it only if you say yes. Your answer goes into `work/ways-of-working.md`, and the block points there. Say your `AGENTS.md` tells agents to append a dated entry to the project log after every session, or to keep its "Now" section true: setup asks whether that stays alongside the handoff, and the handoff follows your answer. When a `CLAUDE.md` sits in the folder or above it, setup adds the line `@AGENTS.md` to this folder's `CLAUDE.md`, so Claude Code reads both. When you work in Gemini CLI, which reads `GEMINI.md` instead, setup adds the same line to `GEMINI.md`.
 
    <details>
@@ -206,7 +206,7 @@ You run setup once, in the folder you work from. It reads what is already there,
 
 6. **It does a first real task with you.** It takes the first task you named, works it through with you, saves the result and writes the first handoff. With Pele Board, your tasks and where you stopped are now on the board. Open another agent in the same folder, ask for a brief, and it names the same next step.
 
-**What you end up with.** This is the folder from the test run after setup: three saved mails, an export and last quarter's report went in. Since that run, setup also writes the overview in `views/`.
+**What you end up with.** This is the folder from the test run after setup: three saved mails, an export and last quarter's report went in. Since that run, setup also writes the overview in `views/` and the records in `concepts/`.
 
 ```text
 newsletter-project/
@@ -219,7 +219,8 @@ newsletter-project/
 └── work/
     ├── context.md                 what the project is, for whom, what done looks like
     ├── ways-of-working.md         how to write to whom; draft first; ask first
-    ├── glossary.md                the project's terms, in Danish and English
+    ├── glossary.md                the project's plain terms, in Danish and English
+    ├── concepts/                  the terms figures depend on: meaning, who decides it, how it is counted
     ├── people/anna-vinther.md     role, authority, channel, stated preferences
     ├── people/kim-soerensen.md    you
     ├── systems/mailchimp.md       reached through Anna, who sends exports
@@ -261,7 +262,7 @@ Every preference points at the lines it came from.
 
 Claude Code, Codex and Antigravity load `AGENTS.md` when a session starts, and Gemini CLI loads it through the line setup adds to `GEMINI.md`. The Task OS block in it sets the routine:
 
-- **Brief first.** The `brief` skill reads each open workstream with where it stopped, the open tasks, the last handoff in full, any connection that broke, open questions and the inbox, and gives you the state of the project in under 1,500 tokens.
+- **Brief first.** The `brief` skill reads each open workstream with where it stopped, the open tasks, the last handoff in full, any connection that broke, open questions, the terms that wait for someone to confirm them and the inbox, and gives you the state of the project in under 1,500 tokens.
 - **Look it up.** Before the agent says anything about the project, it searches `work/` and your files, and cites what it found. In its replies it names each source and what that source can't show; the basis tags stay in the records.
 - **Keep the books.** The `capture` skill carries a list of what a good assistant keeps, and the agent saves each item the moment it comes up:
   - a fact from a mail, ticket, export or meeting note, with its source
@@ -272,9 +273,10 @@ Claude Code, Codex and Antigravity load `AGENTS.md` when a session starts, and G
   - how someone wants things done, and what they already know
   - a deliverable drafted or sent, with the findings it carries and who got it
   - how to work a system, and a connection that breaks or comes back
+  - a term the figures depend on, such as the open rate: what it means, who decides that, and how to count it
 
   At the end of a reply it tells you in one line what it kept, so you can watch the books being kept without them crowding the conversation.
-- **Check before it goes out.** Anything addressed to someone else goes through the `verify` skill. It checks each statement against the records and against what its source can show, and runs your own writing checklists. You get a table of what holds and line edits for what doesn't; your draft keeps its order and wording.
+- **Check before it goes out.** Anything addressed to someone else goes through the `verify` skill. It checks each statement against the records and against what its source can show. It checks each figure against the meaning of its term, and it runs your own writing checklists. You get a table of what holds and line edits for what doesn't; your draft keeps its order and wording.
 - **Hand off.** When the work stops or you sign off, the `handoff` skill writes goal, state, blockers and one next action for each workstream the session worked on, and rewrites `work/views/overview.md`, one page on where everything stands. Where the work has them, it adds the working state the next session must find or recreate (the branch and revision, local changes, what is running), each check with its result, what was not checked, and the lessons the next step rests on. What still holds from the workstream's previous handoff is carried over, so an unchecked item stays in view until someone checks it.
 - **Show it on the board.** With Pele Board installed, the brief puts the project on a live board in your browser: your tasks by status, and where you stopped. When a task changes, its card moves; the handoff redraws the plan. The board is a view of `work/`, drawn again at the start of every session, so your project lives in one place: the files.
 
@@ -385,6 +387,29 @@ settled_by: Mailchimp's figures for every Q3 campaign, September included
 ```
 
 Each system's record says what its data can and can't show, such as an export that counts recipients rather than delivered mails. A count read from a log column that can't show what was counted is still `observed`, and `source_settles` is what tells `verify` it isn't settled. Your own deliverables and earlier summaries are searched too, as what someone was told, never as proof.
+
+### Terms that figures depend on
+
+Some words carry a figure. "Open rate" can mean opens per delivered mail or opens per recipient, and the two give different numbers. Your assistant gives such a term a record of its own, in `work/concepts/`. This one is shortened, and shows the term after Anna said how the board counts it:
+
+```yaml
+title: åbningsrate
+meaning: Unique opens as a share of the mails a campaign delivered
+aliases: [open rate]
+concept_status: agreed       # proposed until Anna confirmed it
+owner: Anna Vinther          # she decides what the term means
+measured_by:
+  system: Mailchimp
+  method: Unique opens divided by delivered mails
+  leave_out: [Bounced mails]
+```
+
+- **Your assistant proposes, and the person who decides confirms.** A term that figures depend on starts as `proposed`. It becomes `agreed` when its owner has said so, and the record points at where they said it.
+- **The brief lists the proposed terms,** each with the person who decides it.
+- **`verify` holds each figure to the term.** A figure is given as the open rate when it was counted the way the record says. For another count, `verify` suggests wording that names it: "37.8 % of all recipients opened". While a term is `proposed`, it suggests stating the meaning in the sentence.
+- **A term also holds the words to leave out,** such as an abbreviation your reader asked you to avoid, or a working name of your own. `verify` suggests the word to use.
+
+A plain term, such as a Danish and English pair, is a row in `work/glossary.md`.
 
 ### When a figure turns out wrong
 
@@ -718,7 +743,7 @@ claude plugin install task-os-decide@task-os
 claude plugin install task-os-instructions@task-os
 ```
 
-Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.12.1, `task-os-decide` at 0.2.1 and `task-os-instructions` at 0.2.3.
+Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.13.0, `task-os-decide` at 0.2.2 and `task-os-instructions` at 0.2.4.
 
 In Codex, run:
 
@@ -730,7 +755,7 @@ codex plugin add task-os-decide@task-os
 codex plugin add task-os-instructions@task-os
 ```
 
-Then start a new Codex session. `codex plugin list` should show `task-os` at 0.12.1, `task-os-decide` at 0.2.1 and `task-os-instructions` at 0.2.3; the upgrade updates the core by itself.
+Then start a new Codex session. `codex plugin list` should show `task-os` at 0.13.0, `task-os-decide` at 0.2.2 and `task-os-instructions` at 0.2.4; the upgrade updates the core by itself.
 
 Leave out the lines for a module you never had or no longer want.
 
