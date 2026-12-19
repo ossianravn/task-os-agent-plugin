@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/version-0.13.0-1f5f8b" alt="Version 0.13.0"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/version-0.13.1-1f5f8b" alt="Version 0.13.1"></a> <a href="#claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757" alt="Claude Code plugin"></a> <a href="#codex"><img src="https://img.shields.io/badge/Codex-plugin-111111" alt="Codex plugin"></a> <a href="#antigravity"><img src="https://img.shields.io/badge/Antigravity-plugin-3367D6" alt="Antigravity plugin"></a> <a href="#gemini-cli"><img src="https://img.shields.io/badge/Gemini%20CLI-extension-8E75B2" alt="Gemini CLI extension"></a> <a href="#what-you-need"><img src="https://img.shields.io/badge/Node.js-22.18%2B-5FA04E" alt="Node.js 22.18 or later"></a> <a href="#status"><img src="https://img.shields.io/badge/status-stage%201%3A%20skills%20only-c9a227" alt="Status: stage 1, skills only"></a>
 </p>
 
 <p align="center">
@@ -135,7 +135,7 @@ In Claude Code you can have updates installed for you instead: open `/plugin`, g
 
 Removing the plugin leaves your folders and records as they are. open-cu, Pele Board and Agent Copywriting update and uninstall through their own marketplaces, as their READMEs show; in Antigravity, run their install command again to update them.
 
-Coming from 0.9.0 or earlier? [Coming from an older version](#coming-from-an-older-version) lists the one-time steps.
+Coming from 0.13.0 or earlier? [Coming from an older version](#coming-from-an-older-version) lists the one-time steps.
 
 ## A day with Task OS
 
@@ -722,6 +722,8 @@ Known limits in stage 1, beyond those under [How it gets there](#how-it-gets-the
 
 ## Coming from an older version
 
+After an update to 0.13.1, the brief in each project you set up earlier shows a line starting "Terms:", with the number of rows in your glossary. Say "sort the terms" when you have a few minutes. Your assistant shows you the terms that figures depend on, or that a reader asked you to word in one way, and gives the ones you confirm a [record of their own](#terms-that-figures-depend-on). The line then goes away.
+
 After an update to 0.9.0, the first brief in each project asks your agent to give every workstream a status: active, waiting, parked or done. Your files need no other change.
 
 To work in a project from Gemini CLI that you set up before 0.10.0, add a `GEMINI.md` to the project folder holding the line `@AGENTS.md`, or run setup again, which adds it. Claude Code, Codex and Antigravity need no change.
@@ -743,7 +745,7 @@ claude plugin install task-os-decide@task-os
 claude plugin install task-os-instructions@task-os
 ```
 
-Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.13.0, `task-os-decide` at 0.2.2 and `task-os-instructions` at 0.2.4.
+Then run `/reload-plugins` or start a new session. `claude plugin list` should show `task-os` at 0.13.1, `task-os-decide` at 0.2.2 and `task-os-instructions` at 0.2.4.
 
 In Codex, run:
 
@@ -755,7 +757,7 @@ codex plugin add task-os-decide@task-os
 codex plugin add task-os-instructions@task-os
 ```
 
-Then start a new Codex session. `codex plugin list` should show `task-os` at 0.13.0, `task-os-decide` at 0.2.2 and `task-os-instructions` at 0.2.4; the upgrade updates the core by itself.
+Then start a new Codex session. `codex plugin list` should show `task-os` at 0.13.1, `task-os-decide` at 0.2.2 and `task-os-instructions` at 0.2.4; the upgrade updates the core by itself.
 
 Leave out the lines for a module you never had or no longer want.
 

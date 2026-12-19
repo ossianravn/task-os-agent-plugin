@@ -2,6 +2,14 @@
 
 What changed in each version of Task OS, newest first, and what you need to do after updating. The version numbers are the core plugin's; a module's own version is named where it changed. The [README](https://github.com/ossianravn/task-os-agent-plugin#update-and-remove) has the update command for each agent.
 
+## 0.13.1 (2026-12-19)
+
+- **The brief offers to sort the glossary of a project you set up earlier.** Such a project has all its terms in `work/glossary.md`. The brief shows one line, "Terms:", with the number of rows.
+- **"Sort the terms" goes through them with you.** Your assistant shows the rows that figures depend on, or that a reader asked you to word in one way. It gives the ones you confirm a record in `work/concepts/`. The other rows stay in the glossary.
+- **The line shows until the sorting is done.** Your assistant then writes the date as `terms_sorted` in the project's `.taskos/workspace.yaml`. A project that you set up from this version has the date from the start.
+
+After updating: say "sort the terms" once in each project that shows the line. Figures you saved earlier stay as they are.
+
 ## 0.13.0 (2026-12-19)
 
 - **A term that figures depend on gets a record of its own.** For a term such as "open rate" or "lead", your assistant writes down what it means, who decides that, and how to count it. The records are in `work/concepts/`. Plain terms stay in the glossary.

@@ -104,7 +104,7 @@ A term has one of two homes. A plain term, such as an abbreviation or a Danish a
 - Someone other than the user decides what it means.
 - Two sources use it with different meanings.
 
-A count of things that the sources give in one way, such as newsletters sent or recipients, makes no concept by itself: the word is a glossary row when it needs explaining, and how the count was made goes in the finding. The column names of an export are described in the system record. A rule about a class of words, such as "no abbreviations", goes in the person record or `work/ways-of-working.md`; only the terms it names get a concept.
+A count of things that the sources give in one way, such as newsletters sent or recipients, makes no concept by itself: the word is a glossary row when it needs explaining, and how the count was made goes in the finding. The column names of an export are described in the system record. A rule about a class of words, such as "no abbreviations", goes in the person record or `work/ways-of-working.md`; only the terms it names get a concept. A term used for another period or scope keeps its meaning: that difference goes in the findings.
 
 Before you write a concept, search the titles, `aliases` and `avoid` in `work/concepts/`: a term names one concept. When the term has a glossary row, carry the row's aliases and meaning into the concept and remove the row. When one word has two meanings, the concept holds the meaning that its wording rule or the newest text for others gives it, and its body names the other use and where it appears.
 
@@ -124,7 +124,7 @@ The title is the term as text for others writes it: in the hub's `language.outgo
 
 `measures`, on a finding or a correction, lists the concepts whose `measured_by` the record's figures follow: the same system, the same method, the same things left out. A figure counted another way, or under a concept without `measured_by`, stays out of `measures`, and the record's title and `question` name what was counted ("opens as a share of all recipients"). When the source does not say how a figure was counted, the title says that. Set `measures` when you write the record, because the record is never edited afterwards.
 
-A change to the `meaning` or `measured_by` of an `agreed` concept is first a `decision` record that names who decided. Then edit the concept and cite the decision in `source_refs`. For every change to `meaning`, `concept_status` or `measured_by`, add one line per field to the end of the concept's body: `- <now>: <field> changed from <old> to <new>, <the decision or source it rests on>`, with the `now` that `new-id.mjs` printed and "none" for a field that was empty. A finding whose `created_at` is earlier than the newest such line for `measured_by` was counted the earlier way, and keeps its figure as counted then.
+A change to the `meaning` or `measured_by` of an `agreed` concept is first a `decision` record that names who decided. Then edit the concept and cite the decision in `source_refs`. For every change to `meaning`, `concept_status` or `measured_by`, add one line per field to the end of the concept's body: `- <now>: <field> changed from <old> to <new>, <the decision or source it rests on>`, with the `now` that `new-id.mjs` printed and "none" for a field that was empty. A new concept starts without such lines. A finding whose `created_at` is earlier than the newest such line for `measured_by` was counted the earlier way, and keeps its figure as counted then.
 
 ## Sources
 

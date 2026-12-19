@@ -74,7 +74,7 @@ function brief(slug) {
   const setupState = join(hub, '.taskos/local/setup-state.yaml');
   const unfinished = existsSync(setupState) && !readYaml(setupState).finished_at;
   return page([
-    section(`# ${workspace.name}`, [...(unfinished ? ['Setup is not finished, so records may lack later corrections. Running the Task OS `setup` skill again continues it.'] : []), accessLine(), ...brokenRoutes(host).map((line) => `Broken: ${line}`), ...(updateLine ? [updateLine] : [])]),
+    section(`# ${workspace.name}`, [...(unfinished ? ['Setup is not finished, so records may lack later corrections. Running the Task OS `setup` skill again continues it.'] : []), accessLine(), ...brokenRoutes(host).map((line) => `Broken: ${line}`), ...(updateLine ? [updateLine] : []), ...termsLine()]),
     section('## Workstreams', cut(open, 5, workstreamLine)),
     section('## Tasks', cut(openTasks, 10, taskLine)),
     section('## From colleagues', fromColleagues()),
@@ -209,6 +209,18 @@ function taskLine(task, length = 160) {
   const waiting = task.task_status === 'waiting' && waitsOn.length ? ` on ${waitsOn.join(', ')}` : '';
   const seen = task.external ? ` ${task.external.system} ${task.external.ref}: ${task.external.last_observed_status ?? 'status not seen'}${task.external.observed_at ? ` on ${day(task.external.observed_at)}` : ''}.` : '';
   return `- T-${task.number} ${task.title} (${task.task_status}${waiting}${due}): ${sentence(clip(withTitles(text(task.next_action ?? 'next step not set')), length))}${seen}`;
+}
+
+// A hub set up before concept records keeps every term in the glossary. Which rows are concepts is a judgment the
+// user confirms, so the brief only offers the sorting, until `terms_sorted` in workspace.yaml says it was done.
+function termsLine() {
+  const glossary = join(hub, 'work/glossary.md');
+  if (workspace.terms_sorted || !existsSync(glossary)) return [];
+  const tableLines = readFileSync(glossary, 'utf8').split('\n').filter((line) => /^\s*\|/.test(line) && !/^[\s|:-]+$/.test(line));
+  const rows = tableLines.length - 1;
+  return rows > 0
+    ? [`Terms: ${rows} glossary ${rows === 1 ? 'row waits' : 'rows wait'} to be sorted into plain terms and terms that figures depend on. Say "sort the terms" to go through them.`]
+    : [];
 }
 
 // A proposed concept holds our reading of a term, so the line names who can confirm it.

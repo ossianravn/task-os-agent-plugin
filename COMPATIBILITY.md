@@ -173,6 +173,19 @@ The record format's examples wrote list items with unquoted commas, which YAML r
 
 The runs also met gaps outside the concept rules, left as they are: `verify` gives `qualified` and `evidence-needed` for the same reported figure whose source cannot settle it; it has no status for a `user_stated` fact; a recipient reached through someone who forwards has no person record to check; `log <text>` reads both as "write a progress note" and as "capture this"; and a figure computed from two columns of an export has no stated basis.
 
+### Core 0.13.1: sorting the glossary of an earlier project, 2026-12-19
+
+A project set up before 0.13.0 has all its terms in `work/glossary.md`, and nothing told its agent to sort them. The brief now shows one line, "Terms:", until `terms_sorted` is set in `.taskos/workspace.yaml`. The steps are "Sort an existing glossary" in the `capture` skill. All on Windows 11 Pro (10.0.26300), Node 24.19.0.
+
+| Host | Version | Source | Check | Outcome |
+| --- | --- | --- | --- | --- |
+| Node | 24.19.0 | local checkout, six copies of a hub built from `fixtures/project-b` | `hub.mjs brief` with: four glossary rows and no `terms_sorted`; `terms_sorted` set; a header and no rows; one row; no glossary file; a table with alignment colons and Windows line endings | the line shows with "4 glossary rows wait", "1 glossary row waits" and again 4 for the last case. It is absent with the date set, with no rows and with no file. `board` and `overview` are unchanged |
+| Claude Code | 2.1.348 | a subagent with no context, given that hub, the `brief` skill and three user messages, carried out for real | "Run the brief", "Sort the terms" with the answer "Move the ones you marked", "Run the brief again" | the first brief shows the line. The agent marked åbningsrate and klik with the condition, the owner and the status, and said two rows stay. It wrote both concepts as `proposed` with Anna as owner, klik with `avoid: [CTR]`, removed their rows, and set `terms_sorted: 2026-12-19`. The second brief has no line and lists the two terms under "Terms not yet agreed". 2.6 minutes, 110k tokens |
+| Claude Code | 2.1.348 | the same run | where it had to guess | 8 places. Fixed: the search now covers the mapped sources and deliverables, because a figure in a delivered report decides whether a term is `proposed`; a term that a wording rule names without a glossary row is added; the table's columns are named; a row's meaning is carried over as written; a new concept starts without change lines; a difference in period is not a second meaning |
+| Claude Code and Antigravity CLI | 2.1.348 and 1.5.29 | local checkout | `claude plugin validate` on the marketplace and the core; `agy plugin validate --strict` on the core | passed |
+
+Not exercised for 0.13.1: the sorting after those fixes, a glossary of more than four rows, a user who puts the sorting off or moves none, `setup` writing `terms_sorted` in a new project, `setup` run again in a project without it, and any host but Claude Code.
+
 Not exercised: a live Codex session, explicit `$task-os:setup` in Codex, the Codex desktop app, WSL and macOS. open-cu, Pele Board and Agent Copywriting install from their own marketplaces, with the commands their READMEs document; their own compatibility records cover those installs, and this repo has not repeated them.
 
 ## Host behaviour observed

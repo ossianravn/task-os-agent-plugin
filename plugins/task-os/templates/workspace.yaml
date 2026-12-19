@@ -13,3 +13,4 @@ mappings:                     # existing files and folders; no existing file is 
 modules: { decide: false, instructions: false, jev-9000: false, open-cu: false, pele-board: false, agent-copywriting: false }
 integrations: []              # systems reached directly through a host connection: { system, resource }
 update_check: true            # once a day the brief asks GitHub whether a newer Task OS is out; false stops that
+terms_sorted: <date>          # the day the terms were sorted into glossary rows and concepts; the brief offers the sorting while this is missing

@@ -152,6 +152,7 @@ modules:
 integrations:                 # systems reached directly through a host connection; systems/ records the rest
   - { system: ga4, resource: properties/123456 }
   - { system: tickets, resource: ACME/WEB }
+terms_sorted: 2026-12-19      # the day the terms were sorted into glossary rows and concepts; while it is missing and the glossary has rows, the brief offers the sorting
 ```
 
 Adopt-in-place rules:
